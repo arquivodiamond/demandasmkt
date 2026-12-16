@@ -308,9 +308,9 @@ const nv=newFor(u,p.id);
 return `<div class="card ${nv?'new':''} ${p.ini&&isTeam(u)?'run':''}" data-p="${p.id}" tabindex="0" role="button">
 ${nv?'<span class="newdot" title="Não aberta"></span>':''}
 <div class="t"><b>${esc(p.titulo)}</b><small>${esc(p.setor==='Corretores'?nome(p.de):quemTxt(p))} · ${esc(p.tipo)}${p.resp?' · com '+esc(nome(p.resp)):''}</small></div>
-<div class="tags"><span class="tag">${esc(p.setor)}</span><span class="tag st-${p.status}">${p.status==='final'?'✓ ':''}${ST[p.status]}</span>
+<div class="tags"><span class="tag">${esc(p.frente||'Geral')}</span>${['final','cancel','sugerida'].includes(p.status)?`<span class="tag st-${p.status}">${p.status==='final'?'✓ ':''}${ST[p.status]}</span>`:''}
 ${isTeam(u)&&(['pauta','producao'].includes(p.status)&&can(u,'produzir')||p.seg)?`<span class="clk" data-clk="${p.id}">${clock(p)}</span>`:''}${isTeam(u)&&['pauta','producao'].includes(p.status)&&can(u,'produzir')?`<button class="act ${p.ini?'run':''}" data-tm="${p.id}" aria-label="${p.ini?'Pausar':'Iniciar'} cronômetro" title="${p.ini?'Pausar':'Iniciar'} cronômetro">${p.ini?'❚❚':'▶'}</button><button class="act ok" data-fin="${p.id}" aria-label="Finalizar pauta" title="Finalizar pauta">✓</button>`:''}
-<span class="dpill ${urg(p)}" style="font-variant-numeric:tabular-nums">${p.status==='sugerida'?'<s class="small">'+br(p.pedida)+'</s> ':''}${brl(dataP(p))}${late?' · atrasada':''}</span></div></div>`
+<span class="dpill ${urg(p)}" style="font-variant-numeric:tabular-nums">${p.status==='sugerida'?'<s class="small">'+br(p.pedida)+'</s> ':''}${brl(dataP(p))}</span></div></div>`
 }
 /* ---------- EQUIPE ---------- */
 function team(){
