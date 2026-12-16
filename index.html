@@ -321,12 +321,16 @@ let h=`<nav>${tabs.map(t=>`<a data-tab="${t[0]}" class="${S.tab===t[0]?'on':''}"
 if(S.tab==='agenda')return h+agendaTeam();
 if(S.tab==='usuarios')return h+usuarios();
 if(S.tab==='panorama')return h+panorama();
-const filt=p=>(!S.setor||p.setor===S.setor)&&(!S.corr||p.de===S.corr);
+const filt=p=>(!S.eq||p.resp===S.eq||(p.junto||[]).includes(S.eq))&&(!S.setor||p.setor===S.setor)&&(!S.corr||p.de===S.corr);
 const lista=PV().filter(filt);
 let body='';
-const label=S.corr?nome(S.corr):S.setor||'Todos os setores';
+const label=S.eq?'Equipe: '+nome(S.eq):S.corr?nome(S.corr):S.setor||'Todos os setores';
 if(S.tab==='entrada'){
 const ns=lista.filter(p=>p.status==='nova'),ag=lista.filter(p=>p.status==='sugerida');
+if(S.eq){const ab=lista.filter(p=>!['final','cancel'].includes(p.status)).sort((a,b)=>dataP(a).localeCompare(dataP(b))),fn=lista.filter(p=>p.status==='final').sort((a,b)=>dataP(b).localeCompare(dataP(a))).slice(0,10);
+body=`<h1>${esc(nome(S.eq))}</h1><p class="lead">Pautas em aberto desta pessoa e as últimas finalizadas.</p><div class="bar"><button class="primary" id="novaEq">+ Nova pauta para ${esc(nome(S.eq))}</button></div>
+${ab.length?ab.map(p=>card(p,u)).join(''):'<div class="empty">Nenhuma pauta em aberto.</div>'}${fn.length?'<h3>Últimas finalizadas</h3>'+fn.map(p=>card(p,u)).join(''):''}`;
+}else
 body=`<h1>Novas solicitações</h1><p class="lead">${esc(label)}. Pedidos com ponto vermelho ainda não foram abertos por você. Abra para aceitar a data, sugerir outra ou cancelar.</p>
 ${ns.length?ns.sort((a,b)=>b.ts-a.ts).map(p=>card(p,u)).join(''):'<div class="empty">Nenhuma solicitação nova aqui.</div>'}
 <h3>Aguardando resposta de quem pediu</h3>${ag.length?ag.map(p=>card(p,u)).join(''):'<div class="empty">Nada aguardando.</div>'}`;
@@ -346,11 +350,12 @@ ${S.vis==='quadro'?board(l,u):grupos.map(g=>{const r=l.filter(p=>p.status===g).s
 const cnt=s=>PV().filter(p=>p.setor===s&&!['final','cancel'].includes(p.status)).length;
 const nvs=s=>unread(S.me).some(x=>S.P.find(p=>p.id===x.pid)?.setor===s);
 const corrs=Object.keys(U).filter(k=>U[k].papel==='corretor'&&U[k].ativo!==false);
+const eqp=Object.keys(U).filter(isTeam);
 const side=`<aside><h3>Setores</h3><ul>
-<li><a data-set="" class="${!S.setor&&!S.corr?'on':''}">Todos <span class="cnt g">${PV().filter(p=>!['final','cancel'].includes(p.status)).length}</span></a></li>
-${SETORES.map(s=>`<li><a data-set="${esc(s)}" class="${S.setor===s&&!S.corr?'on':''}"><span style="display:flex;gap:8px;align-items:center"><i class="sdot" style="background:${SCOL[s]||'#91A776'}"></i>${esc(s)}</span> <span style="display:flex;gap:6px;align-items:center">${nvs(s)?'<span class="rdot" title="Tem pedido não aberto"></span>':''}<span class="cnt g">${cnt(s)}</span></span></a></li>
+<li><a data-set="" class="${!S.setor&&!S.corr&&!S.eq?'on':''}">Todos <span class="cnt g">${PV().filter(p=>!['final','cancel'].includes(p.status)).length}</span></a></li>
+${SETORES.map(s=>`<li><a data-set="${esc(s)}" class="${S.setor===s&&!S.corr&&!S.eq?'on':''}"><span style="display:flex;gap:8px;align-items:center"><i class="sdot" style="background:${SCOL[s]||'#91A776'}"></i>${esc(s)}</span> <span style="display:flex;gap:6px;align-items:center">${nvs(s)?'<span class="rdot" title="Tem pedido não aberto"></span>':''}<span class="cnt g">${cnt(s)}</span></span></a></li>
 ${s==='Corretores'&&S.setor==='Corretores'?`<li class="subs">${corrs.map(c=>`<a data-corr="${c}" class="${S.corr===c?'on':''}">${esc(U[c].nome)} <span class="cnt g">${PV().filter(p=>p.de===c&&!['final','cancel'].includes(p.status)).length}</span></a>`).join('')}</li>`:''}`).join('')}
-</ul></aside>`;
+</ul>${eqp.length?`<h3 style="margin-top:14px">Equipe</h3><ul>${eqp.map(k=>`<li><a data-eq="${k}" class="${S.eq===k?'on':''}"><span style="display:flex;gap:8px;align-items:center"><i class="sdot" style="background:#81C07B"></i>${esc(U[k].nome)}</span> <span class="cnt g">${PV().filter(p=>(p.resp===k||(p.junto||[]).includes(k))&&!['final','cancel'].includes(p.status)).length}</span></a></li>`).join('')}</ul>`:''}</aside>`;
 if(S.tab==='pautas')return h+`<div style="margin-top:16px">${body}</div>`;
 return h+`<div class="layout">${side}<div>${body}</div></div>`;
 }
@@ -436,7 +441,7 @@ return `<h1>Pedir uma demanda ao Marketing</h1><p class="lead">${esc(U[u].setor)
 function formPedido(u,data,equipe,inDlg){
 const setorUser=U[u]?.papel==='setor';
 return `<form id="fPed"><h2 style="width:100%;margin:0">${equipe?'Nova pauta':'Novo pedido'}</h2>
-${equipe?`<label class="half">Setor<select name="setor" id="fSetor">${SETORES.map(s=>`<option>${esc(s)}</option>`).join('')}</select></label><label class="half">Quem pediu<input name="quem" id="fQuem" placeholder="Nome de quem pediu"></label>`:''}
+${equipe?`<label class="half">Setor<select name="setor" id="fSetor">${SETORES.map(s=>`<option>${esc(s)}</option>`).join('')}</select></label><label class="half">Quem pediu<input name="quem" id="fQuem" placeholder="Nome de quem pediu"></label><label>Responsável da equipe<select name="resp" id="fResp">${Object.keys(U).filter(isTeam).map(k=>`<option value="${k}" ${(S.eq||u)===k?'selected':''}>${esc(U[k].nome)}</option>`).join('')}</select></label>`:''}
 ${setorUser?`<label>Seu nome<input name="quem" id="fQuem2" required placeholder="Quem está pedindo"></label>`:''}
 <label class="half">Tipo<select name="tipo" id="fTipo">${TIPOS.map(t=>`<option ${data&&t==='Gravação de vídeo'?'selected':''}>${t}</option>`).join('')}</select></label>
 <label class="half">Data desejada<input type="date" name="data" id="fData" required min="${D(1)}" value="${data||''}"></label>
@@ -518,8 +523,9 @@ if(d.pmes){S.pmes=shift(S.pmes,+d.pmes);render();return}
 if(d.close!==undefined){$('dlg').close();return}
 if(d.vis){S.vis=d.vis;render();return}
 if(d.rmimg!==undefined){PEND.splice(+d.rmimg,1);drawPend();return}
-if(d.tab){S.tab=d.tab;if(d.tab==='pautas'){S.setor='';S.corr=''}render();if(d.tab==='usuarios')loadAdmin(true);return}
-if(d.set!==undefined){S.setor=d.set;S.corr='';S.tab='entrada';render();return}
+if(d.tab){S.tab=d.tab;if(d.tab==='pautas'){S.setor='';S.corr='';S.eq=''}render();if(d.tab==='usuarios')loadAdmin(true);return}
+if(d.set!==undefined){S.setor=d.set;S.corr='';S.eq='';S.tab='entrada';render();return}
+if(d.eq){S.eq=d.eq;S.setor='';S.corr='';S.tab='entrada';render();return}
 if(d.corr){S.corr=d.corr;render();return}
 if(d.a){acao(d.a);return}
 if(d.toast){toast(d.toast);return}
@@ -618,7 +624,7 @@ const d=g('data');
 if(!tm&&isGrav({tipo:g('tipo')})){const i=diaInfo(d);if(i.blk||i.full)return toast('Esse dia não está livre para gravação.')}
 btn.disabled=true;btn.textContent='Enviando…';
 try{
-const id=await rpc('pt_criar_pauta',{p_tipo:g('tipo'),p_data:d,p_frente:g('frente')||'Geral',p_cod:g('cod')||null,p_briefing:g('briefing'),p_setor:tm?g('setor'):null,p_quem:g('quem')||null});
+const id=await rpc('pt_criar_pauta',{p_tipo:g('tipo'),p_data:d,p_frente:g('frente')||'Geral',p_cod:g('cod')||null,p_briefing:g('briefing'),p_setor:tm?g('setor'):null,p_resp:tm?(g('resp')||null):null,p_quem:g('quem')||null});
 const files=[...(f.elements.arqs?.files||[]),...PEND.map(x=>x.file)];let falhou=0,n=0;
 for(const fl of files){
 if(fl.size>20*1024*1024){falhou++;continue}
@@ -758,7 +764,7 @@ S.pf=data;S.me=data.id;U[data.id]={nome:data.nome,papel:data.papel,setor:data.se
 if(data.must_change){$('login').hidden=true;$('app').hidden=true;$('troca').hidden=false;$('trMsg').hidden=true;return}
 $('troca').hidden=true;$('login').hidden=true;
 try{await load()}catch(e){showLogin('Não consegui carregar os dados: '+e.message);return}
-S.tab=isTeam(S.me)?(can(S.me,'aceitar')?'entrada':'pautas'):'';S.setor='';S.corr='';S.aud=null;
+S.tab=isTeam(S.me)?(can(S.me,'aceitar')?'entrada':'pautas'):'';S.setor='';S.corr='';S.eq='';S.aud=null;
 render();scrollTo(0,0);
 }
 async function trocaSenha(f){
