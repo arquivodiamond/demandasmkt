@@ -40,14 +40,14 @@ button{cursor:pointer}button:hover{background:var(--cream)}
 button.primary{background:var(--forest);color:#fff;border-color:var(--forest)}button.primary:hover{background:#435640}
 button.sm{padding:5px 10px;font-size:13px;min-height:34px}button.danger{color:#8a2620;border-color:#e0b1a9}
 :focus-visible{outline:2px solid #54734a;outline-offset:2px}
-.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;align-items:start;margin-top:16px}
+.layout.l3{grid-template-columns:230px minmax(0,1fr) 230px}.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;align-items:start;margin-top:16px}
 aside{background:#fff;border-radius:14px;padding:10px;position:sticky;top:84px}
 aside h3{margin:6px 8px 8px;font-size:13px;color:var(--muted);font-weight:600}
 aside ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 aside li,aside li a{flex:none}aside li a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border-radius:9px;color:var(--ink);text-decoration:none;cursor:pointer;min-height:40px}
 aside li a:hover{background:#f4f4ec}aside li a.on{background:var(--forest);color:#fff}aside li a.on .cnt.g{background:#ffffff33;color:#fff}
 aside .subs a{padding-left:24px;font-size:14px}
-@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}aside{order:-1;position:static;padding:6px}aside h3{display:none}aside ul{display:flex;overflow-x:auto;gap:4px}aside li a{white-space:nowrap}aside .subs{display:contents}aside .subs a{padding-left:10px}}
+@media(max-width:860px){.layout,.layout.l3{grid-template-columns:minmax(0,1fr)}aside{order:-1;position:static;padding:6px}aside h3{display:none}aside ul{display:flex;overflow-x:auto;gap:4px}aside li a{white-space:nowrap}aside .subs{display:contents}aside .subs a{padding-left:10px}}
 .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 18px}
 .metric{background:#fff;padding:12px 16px;border-radius:12px;border-top:3px solid var(--sage)}
 .metric span{font-size:13px;color:var(--muted)}.metric strong{display:block;font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
@@ -259,7 +259,7 @@ const $=id=>document.getElementById(id);
 const nowTxt=()=>'agora';
 const U={};
 const isTeam=u=>!!U[u]&&(U[u].papel==='admin'||U[u].papel==='equipe');
-let S={me:null,tab:'',setor:'',corr:'',mes:HOJE.slice(0,7),cmes:HOJE.slice(0,7),pmes:HOJE.slice(0,7),q:'',fst:'',vis:'lista',perm:{},max:2,P:[],N:[],E:[],occ:{},users:[],aud:null};
+let S={me:null,tab:'',setor:'',corr:'',mes:HOJE.slice(0,7),cmes:HOJE.slice(0,7),pmes:HOJE.slice(0,7),pper:'mes',pwho:'',q:'',fst:'',vis:'lista',perm:{},max:2,P:[],N:[],E:[],occ:{},users:[],aud:null};
 let PEND=[];
 function drawPend(){const e=$('fThumbs');if(e)e.innerHTML=PEND.map((x,i)=>`<span><img src="${x.url}" alt="${esc(x.n)}"><button type="button" data-rmimg="${i}" aria-label="Remover">×</button></span>`).join('')}
 document.addEventListener('paste',e=>{if(!$('fPaste'))return;const it=[...(e.clipboardData?.items||[])].filter(i=>i.kind==='file'&&i.type.startsWith('image/'));if(!it.length)return;e.preventDefault();it.forEach(i=>{const f=i.getAsFile();const d=new Date();PEND.push({n:'print-'+pad(d.getHours())+pad(d.getMinutes())+(PEND.length+1)+'.png',kb:Math.max(1,Math.round(f.size/1024)),url:URL.createObjectURL(f),img:1,file:new File([f],'print-'+pad(d.getHours())+pad(d.getMinutes())+(PEND.length+1)+'.png',{type:f.type})})});drawPend();toast('Print colado.')});
@@ -327,9 +327,9 @@ let body='';
 const label=S.eq?'Equipe: '+nome(S.eq):S.corr?nome(S.corr):S.setor||'Todos os setores';
 if(S.tab==='entrada'){
 const ns=lista.filter(p=>p.status==='nova'),ag=lista.filter(p=>p.status==='sugerida');
-if(S.eq){const ab=lista.filter(p=>!['final','cancel'].includes(p.status)).sort((a,b)=>dataP(a).localeCompare(dataP(b))),fn=lista.filter(p=>p.status==='final').sort((a,b)=>dataP(b).localeCompare(dataP(a))).slice(0,10);
+if(S.eq){const ab=lista.filter(p=>!['final','cancel'].includes(p.status)).sort((a,b)=>dataP(a).localeCompare(dataP(b))),fn=lista.filter(p=>p.status==='final').sort((a,b)=>dataP(b).localeCompare(dataP(a))).slice(0,40);
 body=`<h1>${esc(nome(S.eq))}</h1><p class="lead">Pautas em aberto desta pessoa e as últimas finalizadas.</p><div class="bar"><button class="primary" id="novaEq">+ Nova pauta para ${esc(nome(S.eq))}</button></div>
-${ab.length?ab.map(p=>card(p,u)).join(''):'<div class="empty">Nenhuma pauta em aberto.</div>'}${fn.length?'<h3>Últimas finalizadas</h3>'+fn.map(p=>card(p,u)).join(''):''}`;
+${ab.length?ab.map(p=>card(p,u)).join(''):'<div class="empty">Nenhuma pauta em aberto.</div>'}${fn.length?'<h3>Finalizadas (40 mais recentes; veja todas no Panorama)</h3>'+fn.map(p=>card(p,u)).join(''):''}`;
 }else
 body=`<h1>Novas solicitações</h1><p class="lead">${esc(label)}. Pedidos com ponto vermelho ainda não foram abertos por você. Abra para aceitar a data, sugerir outra ou cancelar.</p>
 ${ns.length?ns.sort((a,b)=>b.ts-a.ts).map(p=>card(p,u)).join(''):'<div class="empty">Nenhuma solicitação nova aqui.</div>'}
@@ -355,9 +355,10 @@ const side=`<aside><h3>Setores</h3><ul>
 <li><a data-set="" class="${!S.setor&&!S.corr&&!S.eq?'on':''}">Todos <span class="cnt g">${PV().filter(p=>!['final','cancel'].includes(p.status)).length}</span></a></li>
 ${SETORES.map(s=>`<li><a data-set="${esc(s)}" class="${S.setor===s&&!S.corr&&!S.eq?'on':''}"><span style="display:flex;gap:8px;align-items:center"><i class="sdot" style="background:${SCOL[s]||'#91A776'}"></i>${esc(s)}</span> <span style="display:flex;gap:6px;align-items:center">${nvs(s)?'<span class="rdot" title="Tem pedido não aberto"></span>':''}<span class="cnt g">${cnt(s)}</span></span></a></li>
 ${s==='Corretores'&&S.setor==='Corretores'?`<li class="subs">${corrs.map(c=>`<a data-corr="${c}" class="${S.corr===c?'on':''}">${esc(U[c].nome)} <span class="cnt g">${PV().filter(p=>p.de===c&&!['final','cancel'].includes(p.status)).length}</span></a>`).join('')}</li>`:''}`).join('')}
-</ul>${eqp.length?`<h3 style="margin-top:14px">Equipe</h3><ul>${eqp.map(k=>`<li><a data-eq="${k}" class="${S.eq===k?'on':''}"><span style="display:flex;gap:8px;align-items:center"><i class="sdot" style="background:#81C07B"></i>${esc(U[k].nome)}</span> <span class="cnt g">${PV().filter(p=>(p.resp===k||(p.junto||[]).includes(k))&&!['final','cancel'].includes(p.status)).length}</span></a></li>`).join('')}</ul>`:''}</aside>`;
+</ul></aside>`;
+const sideR=`<aside><h3>Equipe</h3><ul>${eqp.map(k=>`<li><a data-eq="${k}" class="${S.eq===k?'on':''}"><span style="display:flex;gap:8px;align-items:center"><i class="sdot" style="background:#81C07B"></i>${esc(U[k].nome)}</span> <span class="cnt g">${PV().filter(p=>(p.resp===k||(p.junto||[]).includes(k))&&!['final','cancel'].includes(p.status)).length}</span></a></li>`).join('')}</ul></aside>`;
 if(S.tab==='pautas')return h+`<div style="margin-top:16px">${body}</div>`;
-return h+`<div class="layout">${side}<div>${body}</div></div>`;
+return h+`<div class="layout l3">${side}<div>${body}</div>${sideR}</div>`;
 }
 function board(l,u){
 const cols=[['nova','Aguardando análise',['nova','sugerida']],['pauta','Confirmada',['pauta']],['producao','Em produção',['producao']],['final','Finalizada',['final']]];
@@ -393,18 +394,32 @@ ${monthGrid(S.mes,cell,'cal-team')}
 }
 function bars(rows,cls){const mx=Math.max(1,...rows.map(r=>r[1]));return rows.length?rows.map(r=>`<div class="brow"><span>${esc(r[0])}</span><b>${r[2]??r[1]}</b><div class="trk ${cls||''}"><i style="width:${r[1]/mx*100}%"></i></div></div>`).join(''):'<p class="small">Nada neste mês.</p>'}
 function panorama(){
-const m=S.pmes,ped=PV().filter(p=>(p.criado||'').startsWith(m)),ent=PV().filter(p=>p.status==='final'&&(p.fim||'').startsWith(m));
+const m=S.pmes,per=S.pper==='ano'?'ano':'mes',pre=per==='ano'?m.slice(0,4):m,who=S.pwho||'';
+const pf=p=>!who||p.resp===who||(p.junto||[]).includes(who);
+const base=PV().filter(pf);
+const ped=base.filter(p=>(p.criado||'').startsWith(pre)),ent=base.filter(p=>p.status==='final'&&(p.fim||'').startsWith(pre));
 const eq=Object.keys(U).filter(isTeam);
-const tempo=PV().filter(p=>(p.criado||'').startsWith(m)||(p.fim||'').startsWith(m));
+const tempo=base.filter(p=>(p.criado||'').startsWith(pre)||(p.fim||'').startsWith(pre));
 const tot=tempo.reduce((a,p)=>a+secs(p),0);
-const met=[['Pedidos no mês',ped.length],['Entregues',ent.length],['Canceladas',ped.filter(p=>p.status==='cancel').length],['Tempo de produção',hm(tot)]];
-return `<h1>Panorama</h1><div class="calbar" style="max-width:420px;margin:10px 0 16px"><button class="sm" data-pmes="-1">‹ Mês anterior</button><b>${mesNome(m)}</b><button class="sm" data-pmes="1">Próximo ›</button></div>
+const met=[['Pedidos '+(per==='ano'?'no ano':'no mês'),ped.length],['Entregues',ent.length],['Canceladas',ped.filter(p=>p.status==='cancel').length],['Tempo de produção',hm(tot)]];
+const MS=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const porMes=MS.map((n,k)=>[n,base.filter(p=>p.status==='final'&&(p.fim||'').startsWith(pre+'-'+String(k+1).padStart(2,'0'))).length]);
+const fechadas=ent.sort((a,b)=>(b.fim||'').localeCompare(a.fim||''));
+return `<h1>Panorama${who?': '+esc(nome(who)):''}</h1>
+<div class="bar" style="margin:8px 0"><span class="seg" role="group" aria-label="Período"><button data-pper="mes" class="${per==='mes'?'on':''}">Mensal</button><button data-pper="ano" class="${per==='ano'?'on':''}">Anual</button></span></div>
+<div class="tags" style="margin:6px 0 12px"><a class="tag ${!who?'st-pauta':''}" data-pwho="" style="cursor:pointer">Todos</a>${eq.map(k=>`<a class="tag ${who===k?'st-pauta':''}" data-pwho="${k}" style="cursor:pointer">${esc(U[k].nome)}</a>`).join('')}</div>
+<div class="calbar" style="max-width:420px;margin:10px 0 16px"><button class="sm" data-pmes="${per==='ano'?-12:-1}">‹ ${per==='ano'?'Ano anterior':'Mês anterior'}</button><b>${per==='ano'?pre:mesNome(m)}</b><button class="sm" data-pmes="${per==='ano'?12:1}">${per==='ano'?'Próximo ano':'Próximo'} ›</button></div>
 <div class="metrics">${met.map(x=>`<div class="metric"><strong>${x[1]}</strong><span>${x[0]}</span></div>`).join('')}</div>
 <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))">
-<div class="box"><h2>Entregas por responsável</h2>${bars(eq.map(u=>[U[u].nome,ent.filter(p=>p.resp===u).length]).filter(r=>r[1]))}</div>
-<div class="box"><h2>Tempo por responsável</h2>${bars(eq.map(u=>{const t=tempo.filter(p=>p.resp===u).reduce((a,p)=>a+secs(p),0);return [U[u].nome,t,hm(t)]}).filter(r=>r[1]),'c3')}</div>
+${who?'':`<div class="box"><h2>Entregas por responsável</h2>${bars(eq.map(u=>[U[u].nome,ent.filter(p=>p.resp===u).length]).filter(r=>r[1]))}</div>
+<div class="box"><h2>Tempo por responsável</h2>${bars(eq.map(u=>{const t=tempo.filter(p=>p.resp===u).reduce((a,p)=>a+secs(p),0);return [U[u].nome,t,hm(t)]}).filter(r=>r[1]),'c3')}</div>`}
+${per==='ano'?`<div class="box"><h2>Entregas por mês</h2>${bars(porMes.filter(r=>r[1]),'c2')}</div>`:''}
 <div class="box"><h2>Pedidos por setor</h2>${bars(SETORES.map(st=>[st,ped.filter(p=>p.setor===st).length]).filter(r=>r[1]),'c2')}</div>
-</div><p class="small">O tempo vem do cronômetro de cada pauta, como no site atual.</p>`;
+<div class="box"><h2>Pedidos por frente</h2>${bars(FRENTES.map(f=>[f,ped.filter(p=>p.frente===f).length]).filter(r=>r[1]),'c3')}</div>
+</div>
+<h3>Concluídas ${who?'por '+esc(nome(who)):'na equipe'} <span class="cnt g">${fechadas.length}</span></h3>
+${fechadas.length?fechadas.slice(0,80).map(p=>card(p,S.me)).join('')+(fechadas.length>80?'<p class="small">Mostrando as 80 mais recentes. Use Baixar Excel para a lista completa.</p>':''):'<div class="empty">Nenhuma pauta concluída neste período.</div>'}
+<p class="small">O tempo vem do cronômetro de cada pauta. Abra uma pauta concluída para mandá-la de volta à pauta, se precisar refazer.</p>`;
 }
 /* ---------- CORRETOR ---------- */
 function miniAgenda(u){
@@ -472,6 +487,7 @@ if(tm&&can(u,'produzir')&&p.status==='producao')a+=`<div class="row"><input id="
 if(!tm&&dono&&p.status==='sugerida')a+=`<div class="info">A equipe sugeriu <b>${brl(p.sugerida)}</b> no lugar de ${brl(p.pedida)}.</div><div class="row"><button class="primary" data-a="aceitarSug">Aceitar ${br(p.sugerida)}</button><input type="date" id="aOutra" min="${D(1)}" aria-label="Outra data"><button data-a="outra">Pedir esta data</button></div>`;
 if(!tm&&dono&&['nova','pauta','producao'].includes(p.status))a+=`<p class="small" style="margin:0">${p.status==='nova'?'A equipe ainda vai analisar o pedido. Você recebe um aviso aqui quando houver resposta.':p.status==='pauta'?'Pauta confirmada para '+brl(p.conf)+'.':'A equipe está produzindo. O link chega aqui quando finalizar.'}</p>`;
 if(p.status==='final')a+=`<div class="ready" style="margin:0"><div class="t"><b>Material pronto</b><div class="small">A equipe finalizou e deixou o link para baixar.</div></div><a href="${esc(p.link)}" target="_blank" rel="noopener">Baixar material</a></div>`;
+if((adm||dono)&&['final','cancel'].includes(p.status))a+=`<div class="row"><input type="date" id="aRef" min="${D(0)}" aria-label="Nova data" value="${D(1)}"><button class="primary" data-a="reabrir">Voltar para a pauta (refazer)</button></div><p class="small" style="margin:0">Reabre esta demanda com a nova data. O histórico fica guardado.</p>`;
 if((can(u,'cancelar')||dono)&&!['final','cancel'].includes(p.status))a+=`<div class="row"><input id="aCanc" placeholder="Motivo do cancelamento"><button class="danger" data-a="cancelar">Cancelar pauta</button></div>`;
 $('dlgBody').innerHTML=`<div class="tags"><span class="tag">${esc(p.setor)}</span><span class="tag st-${p.status}">${ST[p.status]}</span><span class="tag">${esc(p.tipo)}</span></div>
 <h2 style="margin:10px 0 0;font-size:22px">${esc(p.titulo)}</h2>
@@ -520,6 +536,8 @@ if(t.id==='sair'){sair();return}
 if(d.tm){ev.stopPropagation();timer(+d.tm);return}
 if(d.fin){ev.stopPropagation();finDlg(+d.fin);return}
 if(d.pmes){S.pmes=shift(S.pmes,+d.pmes);render();return}
+if(d.pper){S.pper=d.pper;render();return}
+if(d.pwho!==undefined){S.pwho=d.pwho;render();return}
 if(d.close!==undefined){$('dlg').close();return}
 if(d.vis){S.vis=d.vis;render();return}
 if(d.rmimg!==undefined){PEND.splice(+d.rmimg,1);drawPend();return}
@@ -614,6 +632,7 @@ if(k==='aceitarSug'){fn='pt_aceitar_sugestao';a={p_id:id};ok='Data aceita. A equ
 if(k==='outra'){fn='pt_pedir_outra';a={p_id:id,p_data:v('aOutra')};ok='Pedido de nova data enviado.'}
 if(k==='produzir'){fn='pt_timer';a={p_id:id};ok='Em produção.'}
 if(k==='finalizar'){fn='pt_finalizar';a={p_id:id,p_link:v('aLink')};ok='Finalizada. O link foi para quem pediu.'}
+if(k==='reabrir'){fn='pt_reabrir';a={p_id:id,p_data:v('aRef')};ok='Voltou para a pauta. A equipe foi avisada.'}
 if(k==='cancelar'){fn='pt_cancelar';a={p_id:id,p_motivo:v('aCanc')};ok='Pauta cancelada. O outro lado foi avisado.'}
 try{await rpc(fn,a);toast(ok);await load();abrir0(id)}catch(e){toast(e.message)}
 }
