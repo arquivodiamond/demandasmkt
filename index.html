@@ -246,7 +246,7 @@ const TIPOS=['Gravação de vídeo','Reels / vídeo curto','Arte para redes','Fo
 const FRENTES=['Construtora','Imobiliária','Cultural','Aeroporto','Geral','Marketing'];
 const ST={nova:'Aguardando análise',sugerida:'Nova data sugerida',pauta:'Confirmada',producao:'Em produção',final:'Finalizada',cancel:'Cancelada'};
 const SCOL={'Corretores':'#81C07B','Central Gramado':'#C19579','Central BC':'#049DBF','Central de Vendas':'#C2A97B','Compras':'#91A776','RH':'#A7CE8E','Direção':'#2F422C','Almoxarifado':'#B3C07A','Jurídico':'#717A67','Financeiro':'#D9C7B8'};
-const PERMS=[['aceitar','Aceitar ou sugerir data'],['produzir','Produzir, cronômetro e finalizar'],['cancelar','Cancelar pautas'],['agenda','Editar agenda'],['panorama','Ver panorama']];
+const PERMS=[['aceitar_corr','Aceitar pedidos de corretores'],['aceitar_setor','Aceitar pedidos de setores'],['criar','Criar pautas'],['ver_todas','Ver pautas de todos'],['produzir','Produzir, cronômetro e finalizar'],['cancelar','Cancelar pautas'],['agenda','Editar agenda'],['panorama','Ver panorama']];
 const pad=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const T0=new Date();T0.setHours(12,0,0,0);const HOJE=iso(T0);
@@ -259,7 +259,7 @@ const $=id=>document.getElementById(id);
 const nowTxt=()=>'agora';
 const U={};
 const isTeam=u=>!!U[u]&&(U[u].papel==='admin'||U[u].papel==='equipe');
-let S={me:null,tab:'',setor:'',corr:'',mes:HOJE.slice(0,7),cmes:HOJE.slice(0,7),pmes:HOJE.slice(0,7),pper:'mes',pwho:'',q:'',fst:'',vis:'lista',perm:{},max:2,P:[],N:[],E:[],occ:{},users:[],aud:null};
+let S={me:null,tab:'',setor:'',corr:'',mes:HOJE.slice(0,7),cmes:HOJE.slice(0,7),pmes:HOJE.slice(0,7),pper:'mes',pwho:'',alvos:{dar:{},ver:{}},q:'',fst:'',vis:'lista',perm:{},max:2,P:[],N:[],E:[],occ:{},users:[],aud:null};
 let PEND=[];
 function drawPend(){const e=$('fThumbs');if(e)e.innerHTML=PEND.map((x,i)=>`<span><img src="${x.url}" alt="${esc(x.n)}"><button type="button" data-rmimg="${i}" aria-label="Remover">×</button></span>`).join('')}
 document.addEventListener('paste',e=>{if(!$('fPaste'))return;const it=[...(e.clipboardData?.items||[])].filter(i=>i.kind==='file'&&i.type.startsWith('image/'));if(!it.length)return;e.preventDefault();it.forEach(i=>{const f=i.getAsFile();const d=new Date();PEND.push({n:'print-'+pad(d.getHours())+pad(d.getMinutes())+(PEND.length+1)+'.png',kb:Math.max(1,Math.round(f.size/1024)),url:URL.createObjectURL(f),img:1,file:new File([f],'print-'+pad(d.getHours())+pad(d.getMinutes())+(PEND.length+1)+'.png',{type:f.type})})});drawPend();toast('Print colado.')});
@@ -269,6 +269,10 @@ const dataP=p=>p.status==='sugerida'?p.sugerida:(p.conf||p.pedida);
 const PV=()=>S.P;
 function mine(u){return S.N}
 function unread(u){return mine(u).filter(x=>!x.lidos.includes(u))}
+const canAcc=(u,p)=>U[u]?.papel==='admin'||(isTeam(u)&&(S.perm[u]||[]).includes(p.setor==='Corretores'?'aceitar_corr':'aceitar_setor'));
+const canAccAny=u=>U[u]?.papel==='admin'||(isTeam(u)&&((S.perm[u]||[]).includes('aceitar_corr')||(S.perm[u]||[]).includes('aceitar_setor')||(S.perm[u]||[]).includes('ver_todas')));
+const darLista=u=>U[u]?.papel==='admin'?Object.keys(U).filter(isTeam):((S.alvos&&S.alvos.dar[u])||[]).filter(k=>U[k]);
+const eqVisivel=u=>{if(U[u]?.papel==='admin'||(S.perm[u]||[]).includes('ver_todas'))return Object.keys(U).filter(isTeam);return [...new Set([u,...darLista(u),...((S.alvos&&S.alvos.ver[u])||[])])].filter(k=>U[k]&&isTeam(k))};
 const can=(u,k)=>U[u]?.papel==='admin'||(isTeam(u)&&(S.perm[u]||[]).includes(k));
 const secs=p=>p.seg+(p.ini?Math.floor((Date.now()-p.ini)/1000):0);
 const clock=p=>{const t=secs(p);return Math.floor(t/3600)+':'+pad(Math.floor(t/60)%60)+':'+pad(t%60)};
@@ -316,7 +320,7 @@ ${isTeam(u)&&(['pauta','producao'].includes(p.status)&&can(u,'produzir')||p.seg)
 function team(){
 const u=S.me,adm=U[u].papel==='admin';
 const novas=PV().filter(p=>p.status==='nova');
-const tabs=[...(can(u,'aceitar')?[['entrada','Novas solicitações',novas.length,true]]:[]),['pautas','Pautas'],['agenda','Agenda do mês'],...(can(u,'panorama')?[['panorama','Panorama']]:[]),...(adm?[['usuarios','Usuários e acessos']]:[])];
+const tabs=[...(canAccAny(u)?[['entrada','Novas solicitações',novas.length,true]]:[]),['pautas','Pautas'],['agenda','Agenda do mês'],...(can(u,'panorama')?[['panorama','Panorama']]:[]),...(adm?[['usuarios','Usuários e acessos']]:[])];
 let h=`<nav>${tabs.map(t=>`<a data-tab="${t[0]}" class="${S.tab===t[0]?'on':''}">${t[1]}${t[2]?`<span class="cnt">${t[2]}</span>`:''}</a>`).join('')}</nav>`;
 if(S.tab==='agenda')return h+agendaTeam();
 if(S.tab==='usuarios')return h+usuarios();
@@ -328,7 +332,7 @@ const label=S.eq?'Equipe: '+nome(S.eq):S.corr?nome(S.corr):S.setor||'Todos os se
 if(S.tab==='entrada'){
 const ns=lista.filter(p=>p.status==='nova'),ag=lista.filter(p=>p.status==='sugerida');
 if(S.eq){const ab=lista.filter(p=>!['final','cancel'].includes(p.status)).sort((a,b)=>dataP(a).localeCompare(dataP(b))),fn=lista.filter(p=>p.status==='final').sort((a,b)=>dataP(b).localeCompare(dataP(a))).slice(0,40);
-body=`<h1>${esc(nome(S.eq))}</h1><p class="lead">Pautas em aberto desta pessoa e as últimas finalizadas.</p><div class="bar"><button class="primary" id="novaEq">+ Nova pauta para ${esc(nome(S.eq))}</button></div>
+body=`<h1>${esc(nome(S.eq))}</h1><p class="lead">Pautas em aberto desta pessoa e as últimas finalizadas.</p><div class="bar">${darLista(u).includes(S.eq)?`<button class="primary" id="novaEq">+ Nova pauta para ${esc(nome(S.eq))}</button>`:'<span class="small">Você não pode dar pauta para esta pessoa.</span>'}</div>
 ${ab.length?ab.map(p=>card(p,u)).join(''):'<div class="empty">Nenhuma pauta em aberto.</div>'}${fn.length?'<h3>Finalizadas (40 mais recentes; veja todas no Panorama)</h3>'+fn.map(p=>card(p,u)).join(''):''}`;
 }else
 body=`<h1>Novas solicitações</h1><p class="lead">${esc(label)}. Pedidos com ponto vermelho ainda não foram abertos por você. Abra para aceitar a data, sugerir outra ou cancelar.</p>
@@ -341,16 +345,16 @@ const ab=lista.filter(p=>['pauta','producao'].includes(p.status));
 const met=[['Confirmadas',lista.filter(p=>p.status==='pauta').length],['Em produção',lista.filter(p=>p.status==='producao').length],['Atrasadas',ab.filter(p=>p.conf<HOJE).length,1],['Finalizadas',lista.filter(p=>p.status==='final').length]];
 const grupos=['nova','sugerida','pauta','producao','final','cancel'];
 const run=PV().filter(p=>p.ini);
-body=`<h1>Pautas</h1><p class="lead">${U[u].papel==='admin'?'Todas as pautas da equipe.':'As pautas em que você está.'}</p>
+body=`<h1>Pautas</h1><p class="lead">${(U[u].papel==='admin'||can(u,'ver_todas'))?'Todas as pautas da equipe.':'As pautas em que você está ou que foram liberadas para você ver.'}</p>
 ${run.length?`<div class="box" style="border:1px solid #bfdcac;background:#eef6e8"><h2>Cronômetros rodando agora <span class="cnt g">${run.length}</span></h2>${run.map(p=>`<div class="rem" data-p="${p.id}" style="cursor:pointer;align-items:center"><span style="flex:1"><b>${esc(p.titulo)}</b> <span class="small">· ${esc(nome(p.resp))}</span></span><span class="clk" data-clk="${p.id}">${clock(p)}</span><button class="act run" data-tm="${p.id}" aria-label="Pausar cronômetro">❚❚</button></div>`).join('')}<p class="small" style="margin:6px 0 0">Pode deixar mais de uma pauta contando ao mesmo tempo. Cada uma soma o próprio tempo.</p></div>`:''}
 <div class="metrics">${met.map(m=>`<div class="metric ${m[2]&&m[1]?'alert':''}"><strong>${m[1]}</strong><span>${m[0]}</span></div>`).join('')}</div>
-<div class="bar"><input id="q" type="search" placeholder="Buscar pauta, solicitante ou responsável" value="${esc(S.q)}"><select id="fst"><option value="">Todas as situações</option>${grupos.map(g=>`<option value="${g}" ${S.fst===g?'selected':''}>${ST[g]}</option>`).join('')}</select>${U[u].papel==='admin'?'<button data-xlsx="1">Baixar Excel</button>':''}<span class="seg" role="group" aria-label="Layout"><button data-vis="lista" class="${S.vis!=='quadro'?'on':''}">Lista</button><button data-vis="quadro" class="${S.vis==='quadro'?'on':''}">Quadro</button></span><button class="primary" id="novaEq">+ Nova pauta</button></div>
+<div class="bar"><input id="q" type="search" placeholder="Buscar pauta, solicitante ou responsável" value="${esc(S.q)}"><select id="fst"><option value="">Todas as situações</option>${grupos.map(g=>`<option value="${g}" ${S.fst===g?'selected':''}>${ST[g]}</option>`).join('')}</select>${U[u].papel==='admin'?'<button data-xlsx="1">Baixar Excel</button>':''}<span class="seg" role="group" aria-label="Layout"><button data-vis="lista" class="${S.vis!=='quadro'?'on':''}">Lista</button><button data-vis="quadro" class="${S.vis==='quadro'?'on':''}">Quadro</button></span>${can(u,'criar')?'<button class="primary" id="novaEq">+ Nova pauta</button>':''}</div>
 ${S.vis==='quadro'?board(l,u):grupos.map(g=>{const r=l.filter(p=>p.status===g).sort((a,b)=>g==='nova'?b.ts-a.ts:dataP(a).localeCompare(dataP(b)));return r.length?`<h3>${ST[g]} <span class="cnt g">${r.length}</span></h3>`+r.map(p=>card(p,u)).join(''):''}).join('')||'<div class="empty">Nenhuma pauta encontrada.</div>'}`;
 }
 const cnt=s=>PV().filter(p=>p.setor===s&&!['final','cancel'].includes(p.status)).length;
 const nvs=s=>unread(S.me).some(x=>S.P.find(p=>p.id===x.pid)?.setor===s);
 const corrs=Object.keys(U).filter(k=>U[k].papel==='corretor'&&U[k].ativo!==false);
-const eqp=Object.keys(U).filter(isTeam);
+const eqp=eqVisivel(S.me);
 const side=`<aside><h3>Setores</h3><ul>
 <li><a data-set="" class="${!S.setor&&!S.corr&&!S.eq?'on':''}">Todos <span class="cnt g">${PV().filter(p=>!['final','cancel'].includes(p.status)).length}</span></a></li>
 ${SETORES.map(s=>`<li><a data-set="${esc(s)}" class="${S.setor===s&&!S.corr&&!S.eq?'on':''}"><span style="display:flex;gap:8px;align-items:center"><i class="sdot" style="background:${SCOL[s]||'#91A776'}"></i>${esc(s)}</span> <span style="display:flex;gap:6px;align-items:center">${nvs(s)?'<span class="rdot" title="Tem pedido não aberto"></span>':''}<span class="cnt g">${cnt(s)}</span></span></a></li>
@@ -456,7 +460,7 @@ return `<h1>Pedir uma demanda ao Marketing</h1><p class="lead">${esc(U[u].setor)
 function formPedido(u,data,equipe,inDlg){
 const setorUser=U[u]?.papel==='setor';
 return `<form id="fPed"><h2 style="width:100%;margin:0">${equipe?'Nova pauta':'Novo pedido'}</h2>
-${equipe?`<label class="half">Setor<select name="setor" id="fSetor">${SETORES.map(s=>`<option>${esc(s)}</option>`).join('')}</select></label><label class="half">Quem pediu<input name="quem" id="fQuem" placeholder="Nome de quem pediu"></label><label>Responsável da equipe<select name="resp" id="fResp">${Object.keys(U).filter(isTeam).map(k=>`<option value="${k}" ${(S.eq||u)===k?'selected':''}>${esc(U[k].nome)}</option>`).join('')}</select></label>`:''}
+${equipe?`<label class="half">Setor<select name="setor" id="fSetor">${SETORES.map(s=>`<option>${esc(s)}</option>`).join('')}</select></label><label class="half">Quem pediu<input name="quem" id="fQuem" placeholder="Nome de quem pediu"></label><label>Responsável da equipe<select name="resp" id="fResp">${darLista(u).map(k=>`<option value="${k}" ${(darLista(u).includes(S.eq)?S.eq:u)===k?'selected':''}>${esc(U[k].nome)}</option>`).join('')}</select></label>`:''}
 ${setorUser?`<label>Seu nome<input name="quem" id="fQuem2" required placeholder="Quem está pedindo"></label>`:''}
 <label class="half">Tipo<select name="tipo" id="fTipo">${TIPOS.map(t=>`<option ${data&&t==='Gravação de vídeo'?'selected':''}>${t}</option>`).join('')}</select></label>
 <label class="half">Data desejada<input type="date" name="data" id="fData" required min="${D(1)}" value="${data||''}"></label>
@@ -476,7 +480,7 @@ let a='';
 if(tm&&p.status==='nova'){
 a+=`<div class="row"><b style="flex:1">Data pedida: ${brl(p.pedida)}</b></div>`;
 const i=diaInfo(p.pedida);if(isGrav(p)&&(i.blk||i.full))a+=`<div class="warn">Atenção: ${i.blk?'este dia está bloqueado ('+esc(i.blk.titulo)+')':'este dia já tem '+S.max+' gravações'}.</div>`;
-if(can(u,'aceitar'))a+=`<div class="row"><select id="aResp" style="flex:1"><option value="">Responsável da equipe</option>${Object.keys(U).filter(k=>isTeam(k)&&U[k].ativo!==false).map(k=>`<option value="${k}" ${p.resp===k?'selected':''}>${esc(U[k].nome)}</option>`).join('')}</select><button class="primary" data-a="aceitar">Aceitar a data</button></div>
+if(canAcc(u,p))a+=`<div class="row"><select id="aResp" style="flex:1"><option value="">Responsável da equipe</option>${Object.keys(U).filter(k=>isTeam(k)&&U[k].ativo!==false).map(k=>`<option value="${k}" ${p.resp===k?'selected':''}>${esc(U[k].nome)}</option>`).join('')}</select><button class="primary" data-a="aceitar">Aceitar a data</button></div>
 <div class="row"><input type="date" id="aSug" min="${D(1)}" aria-label="Nova data"><input id="aMot" placeholder="Motivo (opcional)"><button data-a="sugerir">Sugerir esta data</button></div>`;
 else a+=`<p class="small">Você ainda não tem liberação para aceitar datas. O administrador libera em Usuários e acessos.</p>`;
 }
@@ -595,8 +599,10 @@ rpc('pt_nomes'),
 rpc('pt_dias_ocupados',{p_ini:D(-1),p_fim:D(95)}),
 isTeam(S.me)?sb.from('pt_agenda').select('*').order('data'):Promise.resolve({data:[]}),
 adm?sb.from('pt_users').select('*').order('criado_em'):Promise.resolve({data:null}),
-adm?sb.from('pt_perms').select('*'):Promise.resolve({data:null})];
-const [pa,no,nm,oc,ag,us,pm]=await Promise.all(q);
+adm?sb.from('pt_perms').select('*'):Promise.resolve({data:null}),
+isTeam(S.me)?sb.from('pt_alvos').select('*'):Promise.resolve({data:[]})];
+const [pa,no,nm,oc,ag,us,pm,al]=await Promise.all(q);
+S.alvos={dar:{},ver:{}};(al.data||[]).forEach(x=>{(S.alvos[x.tipo][x.user_id]=S.alvos[x.tipo][x.user_id]||[]).push(x.alvo_id)});
 if(pa.error)throw pa.error;
 for(const k of Object.keys(U))if(k!==S.me)delete U[k];
 (nm||[]).forEach(x=>{U[x.id]=Object.assign(U[x.id]||{},{nome:x.nome,papel:x.papel,setor:x.setor,ativo:x.ativo})});
@@ -707,7 +713,8 @@ return `<h1>Usuários e acessos</h1><p class="lead">O administrador pode tudo. P
 <div class="box"><h2>O que cada um da equipe pode fazer</h2><div class="scroll"><table><thead><tr><th>Pessoa</th>${PERMS.map(p=>`<th style="text-align:center;font-size:13px">${p[1]}</th>`).join('')}</tr></thead><tbody>
 ${ads.map(a=>`<tr><td><b>${esc(a.nome)}</b><div class="small">${a.login} · administrador</div></td>${PERMS.map(()=>`<td style="text-align:center"><input type="checkbox" class="chk" checked disabled aria-label="Sempre"></td>`).join('')}</tr>`).join('')}
 ${eq.map(x=>`<tr><td><b>${esc(x.nome)}</b><div class="small">${x.login}${x.ativo?'':' · bloqueado'}</div></td>${PERMS.map(p=>`<td style="text-align:center"><input type="checkbox" class="chk" data-perm="${x.id}|${p[0]}" ${(S.perm[x.id]||[]).includes(p[0])?'checked':''} aria-label="${p[1]} para ${esc(x.nome)}"></td>`).join('')}</tr>`).join('')}
-</tbody></table></div>${eq.length?'':'<p class="small">Ainda não há ninguém da equipe. Crie o usuário em "Novo usuário", tipo Equipe.</p>'}<p class="small">Todos da equipe veem a agenda. Cada um vê só as pautas em que é responsável ou foi colocado junto por você.</p></div>
+</tbody></table></div>${eq.length?'':'<p class="small">Ainda não há ninguém da equipe. Crie o usuário em "Novo usuário", tipo Equipe.</p>'}<p class="small">Todos da equipe veem a agenda. Cada um vê só as pautas em que é responsável, foi colocado junto, ou que você liberar abaixo.</p></div>
+${['dar','ver'].map(tp=>`<div class="box"><h2>${tp==='dar'?'Pode dar pauta para':'Pode ver as pautas de'}</h2><div class="scroll"><table><thead><tr><th>Pessoa</th>${us.filter(x=>x.papel==='equipe'||x.papel==='admin').map(a=>`<th style="text-align:center;font-size:13px">${esc(a.nome)}</th>`).join('')}</tr></thead><tbody>${eq.map(x=>`<tr><td><b>${esc(x.nome)}</b></td>${us.filter(y=>y.papel==='equipe'||y.papel==='admin').map(y=>`<td style="text-align:center"><input type="checkbox" class="chk" data-alvo="${x.id}|${y.id}|${tp}" ${((S.alvos[tp][x.id])||[]).includes(y.id)?'checked':''} aria-label="${esc(x.nome)}: ${tp==='dar'?'dar pauta para':'ver pautas de'} ${esc(y.nome)}"></td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="small">${tp==='dar'?'Marque para quem esta pessoa pode lançar pautas. Precisa também da liberação "Criar pautas". O administrador pode dar para todos.':'Além das próprias pautas e das compartilhadas com ela. Quem tem "Ver pautas de todos" já enxerga tudo.'}</p></div>`).join('')}
 <div class="box"><div class="bar" style="margin:0 0 8px"><h2 style="margin:0;flex:1">Todos os usuários <span class="cnt g">${us.length}</span></h2><button class="primary sm" data-novou="1">+ Novo usuário</button></div>
 <div class="scroll"><table><thead><tr><th>Usuário</th><th>Tipo</th><th>Último acesso</th><th></th></tr></thead><tbody>
 ${us.map(x=>`<tr><td><b>${x.login}</b>${x.ativo?'':' <span class="tag st-nova">bloqueado</span>'}${x.must_change?' <span class="tag">senha provisória</span>':''}<div class="small">${esc(x.nome)} · ${ac[x.papel]}${x.setor&&x.papel==='setor'?' ('+esc(x.setor)+')':''}</div></td><td>${g[x.papel]}</td><td class="small">${fmtDH(x.ultimo_acesso)}</td><td style="white-space:nowrap"><button class="sm" data-nsenha="${x.id}">Nova senha</button> ${x.id===S.me?'':`<button class="sm ${x.ativo?'danger':''}" data-ativar="${x.id}" data-on="${x.ativo?0:1}">${x.ativo?'Bloquear':'Liberar'}</button>`}</td></tr>`).join('')}
@@ -783,7 +790,7 @@ S.pf=data;S.me=data.id;U[data.id]={nome:data.nome,papel:data.papel,setor:data.se
 if(data.must_change){$('login').hidden=true;$('app').hidden=true;$('troca').hidden=false;$('trMsg').hidden=true;return}
 $('troca').hidden=true;$('login').hidden=true;
 try{await load()}catch(e){showLogin('Não consegui carregar os dados: '+e.message);return}
-S.tab=isTeam(S.me)?(can(S.me,'aceitar')?'entrada':'pautas'):'';S.setor='';S.corr='';S.eq='';S.aud=null;
+S.tab=isTeam(S.me)?(canAccAny(S.me)?'entrada':'pautas'):'';S.setor='';S.corr='';S.eq='';S.aud=null;
 render();scrollTo(0,0);
 }
 async function trocaSenha(f){
@@ -824,6 +831,8 @@ async function finaliza(f){
 const id=+$('dlgBody').dataset.fin,l=f.elements.link.value.trim();
 try{await rpc('pt_finalizar',{p_id:id,p_link:l||null});$('dlg').close();toast('Finalizada.');await load();render()}catch(e){toast(e.message)}
 }
+document.addEventListener('change',async e=>{const t=e.target;if(!t.dataset||!t.dataset.alvo)return;const [pu,pa,tp]=t.dataset.alvo.split('|');
+try{await rpc('pt_set_alvo',{p_user:pu,p_alvo:pa,p_tipo:tp,p_on:t.checked});toast((t.checked?'Liberado: ':'Retirado: ')+(tp==='dar'?'dar pauta para ':'ver pautas de ')+U[pa].nome+' ('+U[pu].nome+').');await load();render()}catch(x){toast(x.message);t.checked=!t.checked}});
 }
 </script>
 </body></html>
