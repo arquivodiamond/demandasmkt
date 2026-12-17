@@ -188,6 +188,27 @@ body.marca .late{font-weight:500}
 body.marca .av{font-weight:500}
 body.marca #login .side h1{font-size:34px;font-weight:500}
 body.marca .flow b{font-weight:500}
+.card.fin{background:#fff8d6;border-color:#ecd777}
+.st-final,body.marca .st-final{background:#f7e27a;color:#5c4a00}
+.nt.fin{background:#fff8d6}
+.layout.l2{grid-template-columns:minmax(0,1fr) 230px}
+dialog:has(.pgrid){width:min(1000px,96vw)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.chatbox{background:#f6f5eb;border-radius:14px;padding:12px;position:sticky;top:0;display:flex;flex-direction:column;gap:8px}
+.chatbox h3{margin:0;font-size:14px}
+.msgs{max-height:340px;min-height:120px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.msg{background:#fff;border-radius:10px;padding:7px 10px;font-size:14px;align-self:flex-start;max-width:92%}
+.msg.me{background:#e4f1d8;align-self:flex-end}.msg.priv{border:1px dashed #c9b25a}
+.msg small{color:var(--muted);font-size:11px}.msg div{white-space:pre-wrap;word-break:break-word}
+#fChat{display:grid;gap:6px}#fChat select,#fChat input{width:100%}
+@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}.layout.l2{grid-template-columns:minmax(0,1fr)}}
+#confete{position:fixed;inset:0;pointer-events:none;z-index:99}
+#confMsg{position:fixed;left:50%;top:38%;transform:translateX(-50%);background:#2F422C;color:#fff;padding:18px 28px;border-radius:18px;font-size:22px;z-index:100;box-shadow:0 10px 50px #0006;text-align:center}
+.cgb{position:fixed;right:18px;bottom:18px;z-index:60;background:#2F422C;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-size:15px;cursor:pointer;box-shadow:0 6px 24px #0004}
+.cgb .cnt{background:#e0443a;color:#fff;margin-left:6px}
+.cgp{position:fixed;right:18px;bottom:70px;z-index:61;width:min(380px,calc(100vw - 24px));background:#fff;border-radius:16px;box-shadow:0 12px 60px #0005;padding:12px;display:flex;flex-direction:column;gap:8px}
+.cgp[hidden]{display:none}.cgp h3{margin:0;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.cgp .msgs{max-height:50vh;min-height:200px}.cgp form{display:flex;gap:6px}.cgp input{flex:1;min-width:0}
 #lgMsg{margin:0}
 </style></head><body class="marca"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 268.47 67.99"><g id="Camada_2" data-name="Camada 2"><g id="Layer_1" data-name="Layer 1"><path class="cls-1" fill="#ffffff" d="M137.63,13.84H128.2c-.3,0-.42.13-.42.42V39.85c0,.29.12.42.42.42h9.43c4.79,0,7.8-3,7.8-7.81V21.64C145.43,16.86,142.42,13.84,137.63,13.84Zm3,19a3,3,0,0,1-3,3H133c-.3,0-.42-.12-.42-.42V18.66c0-.29.12-.42.42-.42h4.61a3.07,3.07,0,0,1,3,3Z"></path><path class="cls-1" fill="#ffffff" d="M154.55,40.27c.29,0,.42-.13.42-.42V14.26a.38.38,0,0,0-.42-.42h-4c-.3,0-.42.13-.42.42V39.85c0,.29.12.42.42.42Z"></path><path class="cls-1" fill="#ffffff" d="M169.15,14.13a.41.41,0,0,0-.42-.29h-3a.37.37,0,0,0-.42.29l-7.8,25.59c0,.09-.05.13-.05.17,0,.25.18.38.47.38h4.19a.38.38,0,0,0,.42-.29l1.26-4.42c0-.21.16-.24.42-.24h6c.25,0,.37,0,.42.24L171.87,40c0,.2.17.29.42.29h4.24c.29,0,.46-.13.46-.38,0,0,0-.08,0-.17Zm-.42,16.78h-3.07c-.29,0-.46-.13-.46-.38,0,0,.05-.12.05-.16l1.43-5.54c0-.25.2-1,.49-2.31h.13c.26,1.31.42,2.06.46,2.31l1.39,5.54s0,.12,0,.16C169.19,30.78,169,30.91,168.73,30.91Z"></path><path class="cls-1" fill="#ffffff" d="M195.83,39.85c0,.29.13.42.42.42h3.86c.29,0,.42-.13.42-.42V14.26c0-.29-.13-.42-.42-.42H196.5a1.13,1.13,0,0,0-.38.25L190,30.7l-6.12-16.61a1,1,0,0,0-.38-.25h-3.6c-.3,0-.42.13-.42.42V39.85c0,.29.12.42.42.42h3.9c.29,0,.41-.13.41-.42l-.38-16.36,4.75,12.91a.39.39,0,0,0,.37.26h2.14c.13,0,.25-.13.38-.26l4.74-12.91Z"></path><path class="cls-1" fill="#ffffff" d="M213.12,40.69h2.06c4.7,0,7.8-3,7.8-7.43V20.85c0-4.45-3.1-7.43-7.8-7.43h-2.06c-4.69,0-7.79,3-7.79,7.43V33.26C205.33,37.71,208.39,40.69,213.12,40.69Zm-3-19.84a3,3,0,0,1,3-3h2.06a3,3,0,0,1,3,3V33.26a3,3,0,0,1-3,3h-2.06a3,3,0,0,1-3-3Z"></path><path class="cls-1" fill="#ffffff" d="M232.47,39.85l-.2-16.65,8.6,16.86.37.21h3.48c.29,0,.42-.13.42-.42V14.26a.38.38,0,0,0-.42-.42h-3.85c-.3,0-.43.13-.43.42l.17,16.82-8.55-17-.38-.21h-3.53c-.29,0-.42.13-.42.42V39.85c0,.29.13.42.42.42h3.91C232.35,40.27,232.47,40.14,232.47,39.85Z"></path><path class="cls-1" fill="#ffffff" d="M260.67,13.84h-9.44c-.29,0-.42.13-.42.42V39.85c0,.29.13.42.42.42h9.44c4.78,0,7.8-3,7.8-7.81V21.64C268.47,16.86,265.45,13.84,260.67,13.84Zm3,19a3,3,0,0,1-3,3h-4.61c-.3,0-.42-.12-.42-.42V18.66c0-.29.12-.42.42-.42h4.61a3.07,3.07,0,0,1,3,3Z"></path><path class="cls-1" fill="#ffffff" d="M152.9,53.4h.68c.4,0,.66.24.9.67.08.15.1.24.19.24a.12.12,0,0,0,.07,0l1.2-.59c.05,0,.08-.06.08-.11a2.36,2.36,0,0,0-.88-1.18,2.57,2.57,0,0,0-1.56-.46h-.68a2.38,2.38,0,0,0-2.57,2.45v4.09a2.35,2.35,0,0,0,2.57,2.43h.68a2.35,2.35,0,0,0,1.78-.63,2.27,2.27,0,0,0,.66-1,.13.13,0,0,0-.08-.12l-1.2-.58a.11.11,0,0,0-.07,0c-.07,0-.12.1-.21.26-.23.44-.48.66-.88.66h-.68a1,1,0,0,1-1-1V54.4A1,1,0,0,1,152.9,53.4Z"></path><path class="cls-1" fill="#ffffff" d="M162.46,52h-.67a2.37,2.37,0,0,0-2.57,2.45v4.09a2.35,2.35,0,0,0,2.57,2.43h.67A2.36,2.36,0,0,0,165,58.49V54.4A2.37,2.37,0,0,0,162.46,52Zm1,6.54a1,1,0,0,1-1,1h-.67a1,1,0,0,1-1-1V54.4a1,1,0,0,1,1-1h.67a1,1,0,0,1,1,1Z"></path><path class="cls-1" fill="#ffffff" d="M174.39,52.1h-1.27c-.1,0-.14,0-.14.13l.05,5.53-2.81-5.59-.12-.07h-1.16c-.1,0-.14,0-.14.13v8.42c0,.09,0,.13.14.13h1.28c.1,0,.14,0,.14-.13l-.07-5.48,2.83,5.55.12.06h1.15c.09,0,.14,0,.14-.13V52.23C174.53,52.13,174.47,52.1,174.39,52.1Z"></path><path class="cls-1" fill="#ffffff" d="M181.32,55.68c-1-.44-1.6-.63-1.6-1.28a1,1,0,0,1,1-1h.21c.43,0,.66.26.92.69.08.13.11.22.18.22a.12.12,0,0,0,.07,0l1.2-.59c.05,0,.08-.06.08-.11a2.27,2.27,0,0,0-.88-1.18,2.6,2.6,0,0,0-1.57-.46h-.21a2.37,2.37,0,0,0-2.56,2.45c0,1.36.77,2,2.28,2.72.9.42,1.48.67,1.48,1.37a1,1,0,0,1-1,1h-.56a1,1,0,0,1-.81-.49c-.14-.28-.16-.41-.26-.41h-.07l-1.2.59c-.06,0-.09.07-.09.1a2.1,2.1,0,0,0,.64,1,2.42,2.42,0,0,0,1.79.64h.56a2.35,2.35,0,0,0,2.56-2.43C183.48,57.12,182.79,56.36,181.32,55.68Z"></path><path class="cls-1" fill="#ffffff" d="M191.16,52.1H186.3c-.1,0-.14,0-.14.13V53.4c0,.1,0,.14.14.14h1.5a.12.12,0,0,1,.14.14v7c0,.09,0,.13.14.13h1.29c.1,0,.14,0,.14-.13v-7a.13.13,0,0,1,.14-.14h1.51c.09,0,.13,0,.13-.14V52.23C191.29,52.13,191.24,52.1,191.16,52.1Z"></path><path class="cls-1" fill="#ffffff" d="M199.27,56.82v0c0-.12.32-.29.56-.52a2.25,2.25,0,0,0,.61-1.48v-.14a2.38,2.38,0,0,0-2.56-2.56h-3.11c-.1,0-.13,0-.13.13v8.42c0,.09,0,.13.13.13h1.31c.1,0,.14,0,.14-.13V57.24c0-.1,0-.14.14-.14h1.23l.11.09,1.21,3.5a.15.15,0,0,0,.13.09h1.42c.09,0,.14,0,.14-.1a.1.1,0,0,0,0-.07Zm-.4-2.16a1,1,0,0,1-1,1h-1.52c-.1,0-.14,0-.14-.15V53.68a.12.12,0,0,1,.14-.14h1.52a1,1,0,0,1,1,1Z"></path><path class="cls-1" fill="#ffffff" d="M209.59,52.1h-1.31c-.1,0-.14,0-.14.13v6.26a1,1,0,0,1-1,1h-.68a1,1,0,0,1-1-1V52.23c0-.1-.06-.13-.15-.13h-1.29c-.1,0-.14,0-.14.13v6.26a2.35,2.35,0,0,0,2.57,2.43h.68a2.36,2.36,0,0,0,2.56-2.43V52.23C209.73,52.13,209.69,52.1,209.59,52.1Z"></path><path class="cls-1" fill="#ffffff" d="M217.87,52.1H213c-.1,0-.14,0-.14.13V53.4c0,.1,0,.14.14.14h1.5a.12.12,0,0,1,.14.14v7c0,.09,0,.13.14.13h1.3c.09,0,.13,0,.13-.13v-7a.12.12,0,0,1,.14-.14h1.5c.1,0,.14,0,.14-.14V52.23C218,52.13,218,52.1,217.87,52.1Z"></path><path class="cls-1" fill="#ffffff" d="M224,52h-.68a2.37,2.37,0,0,0-2.56,2.45v4.09a2.35,2.35,0,0,0,2.56,2.43H224a2.36,2.36,0,0,0,2.57-2.43V54.4A2.38,2.38,0,0,0,224,52Zm1,6.54a1,1,0,0,1-1,1h-.68a1,1,0,0,1-1-1V54.4a1,1,0,0,1,1-1H224a1,1,0,0,1,1,1Z"></path><path class="cls-1" fill="#ffffff" d="M235,56.82v0c0-.12.32-.29.57-.52a2.3,2.3,0,0,0,.6-1.48v-.14a2.38,2.38,0,0,0-2.57-2.56h-3.1c-.09,0-.14,0-.14.13v8.42c0,.09.05.13.14.13h1.31c.1,0,.14,0,.14-.13V57.24c0-.1,0-.14.14-.14h1.23l.11.09,1.21,3.5a.15.15,0,0,0,.13.09h1.42c.09,0,.13,0,.13-.1a.17.17,0,0,0,0-.07Zm-.4-2.16a1,1,0,0,1-1,1h-1.51c-.1,0-.14,0-.14-.15V53.68a.12.12,0,0,1,.14-.14h1.51a1,1,0,0,1,1,1Z"></path><path class="cls-1" fill="#ffffff" d="M242.62,52.19a.13.13,0,0,0-.14-.09h-1a.12.12,0,0,0-.14.09l-2.57,8.42a.43.43,0,0,1,0,0q0,.12.15.12h1.38c.07,0,.12,0,.14-.09l.41-1.45c0-.07.06-.09.14-.09h2c.09,0,.13,0,.14.09l.42,1.45c0,.07,0,.09.13.09h1.4c.09,0,.15,0,.15-.12s0,0,0,0Zm-.14,5.52h-1c-.1,0-.16,0-.16-.12s0-.05,0-.06l.47-1.82c0-.08.06-.33.16-.75h0c.08.42.14.67.15.75l.46,1.82s0,0,0,.06S242.58,57.71,242.48,57.71Z"></path></g></g><g transform="translate(-33 -32.5) scale(.169)" stroke="#20211d" stroke-width="9" stroke-linejoin="round"><path fill="#82bd73" d="M319 195H707L825 313 512 586 201 313Z"/><path fill="#bed9ae" d="M319 195H434L396 313 512 586 242 313ZM591 195H707L783 313 512 586 630 313Z"/><path fill="#d5e6c6" d="M434 195H591L630 313 512 586 396 313Z"/><path fill="none" d="M201 313H825"/></g></symbol></svg>
 <section id="login" hidden>
@@ -309,7 +330,7 @@ return d<=0?'u-red':d<=4?'u-yel':'u-grn';
 function card(p,u){
 const late=['pauta','producao'].includes(p.status)&&p.conf<HOJE;
 const nv=newFor(u,p.id);
-return `<div class="card ${nv?'new':''} ${p.ini&&isTeam(u)?'run':''}" data-p="${p.id}" tabindex="0" role="button">
+return `<div class="card ${nv?'new':''} ${p.status==='final'?'fin':''} ${p.ini&&isTeam(u)?'run':''}" data-p="${p.id}" tabindex="0" role="button">
 ${nv?'<span class="newdot" title="Não aberta"></span>':''}
 <div class="t"><b>${esc(p.titulo)}</b><small>${esc(p.setor==='Corretores'?nome(p.de):quemTxt(p))} · ${esc(p.tipo)}${p.resp?' · com '+esc(nome(p.resp)):''}</small></div>
 <div class="tags"><span class="tag">${esc(p.frente||'Geral')}</span>${['final','cancel','sugerida'].includes(p.status)?`<span class="tag st-${p.status}">${p.status==='final'?'✓ ':''}${ST[p.status]}</span>`:''}
@@ -340,16 +361,20 @@ ${ns.length?ns.sort((a,b)=>b.ts-a.ts).map(p=>card(p,u)).join(''):'<div class="em
 <h3>Aguardando resposta de quem pediu</h3>${ag.length?ag.map(p=>card(p,u)).join(''):'<div class="empty">Nada aguardando.</div>'}`;
 }else{
 const q=S.q.toLowerCase();
-const l=lista.filter(p=>(!S.fst||p.status===S.fst)&&(p.titulo+' '+quemTxt(p)+' '+nome(p.resp)).toLowerCase().includes(q));
-const ab=lista.filter(p=>['pauta','producao'].includes(p.status));
-const met=[['Confirmadas',lista.filter(p=>p.status==='pauta').length],['Em produção',lista.filter(p=>p.status==='producao').length],['Atrasadas',ab.filter(p=>p.conf<HOJE).length,1],['Finalizadas',lista.filter(p=>p.status==='final').length]];
-const grupos=['nova','sugerida','pauta','producao','final','cancel'];
-const run=PV().filter(p=>p.ini);
-body=`<h1>Pautas</h1><p class="lead">${(U[u].papel==='admin'||can(u,'ver_todas'))?'Todas as pautas da equipe.':'As pautas em que você está ou que foram liberadas para você ver.'}</p>
+const pv=S.pv||'minhas',who=S.eq||(pv==='minhas'?u:'');
+const mine=p=>!who||p.resp===who||(p.junto||[]).includes(who);
+const base=PV().filter(mine);
+const l=base.filter(p=>(pv==='feitos'?['final','cancel'].includes(p.status):!['final','cancel'].includes(p.status))&&(!S.fst||p.status===S.fst)&&(p.titulo+' '+quemTxt(p)+' '+nome(p.resp)).toLowerCase().includes(q));
+const ab=base.filter(p=>['pauta','producao'].includes(p.status));
+const met=[['Confirmadas',base.filter(p=>p.status==='pauta').length],['Em produção',base.filter(p=>p.status==='producao').length],['Atrasadas',ab.filter(p=>p.conf<HOJE).length,1],['Feitos',base.filter(p=>p.status==='final').length]];
+const grupos=pv==='feitos'?['final','cancel']:['nova','sugerida','pauta','producao'];
+const run=base.filter(p=>p.ini);
+const verTodas=eqVisivel(u).length>1;
+body=`<h1>${who&&who!==u?esc(nome(who)):pv==='todas'?'Pautas de todos':pv==='feitos'?'Feitos':'Minhas pautas'}</h1><p class="lead">${pv==='feitos'?'Pautas já finalizadas ou canceladas.':'Só o que está em andamento. As finalizadas ficam em Feitos.'}</p>
 ${run.length?`<div class="box" style="border:1px solid #bfdcac;background:#eef6e8"><h2>Cronômetros rodando agora <span class="cnt g">${run.length}</span></h2>${run.map(p=>`<div class="rem" data-p="${p.id}" style="cursor:pointer;align-items:center"><span style="flex:1"><b>${esc(p.titulo)}</b> <span class="small">· ${esc(nome(p.resp))}</span></span><span class="clk" data-clk="${p.id}">${clock(p)}</span><button class="act run" data-tm="${p.id}" aria-label="Pausar cronômetro">❚❚</button></div>`).join('')}<p class="small" style="margin:6px 0 0">Pode deixar mais de uma pauta contando ao mesmo tempo. Cada uma soma o próprio tempo.</p></div>`:''}
 <div class="metrics">${met.map(m=>`<div class="metric ${m[2]&&m[1]?'alert':''}"><strong>${m[1]}</strong><span>${m[0]}</span></div>`).join('')}</div>
-<div class="bar"><input id="q" type="search" placeholder="Buscar pauta, solicitante ou responsável" value="${esc(S.q)}"><select id="fst"><option value="">Todas as situações</option>${grupos.map(g=>`<option value="${g}" ${S.fst===g?'selected':''}>${ST[g]}</option>`).join('')}</select>${U[u].papel==='admin'?'<button data-xlsx="1">Baixar Excel</button>':''}<span class="seg" role="group" aria-label="Layout"><button data-vis="lista" class="${S.vis!=='quadro'?'on':''}">Lista</button><button data-vis="quadro" class="${S.vis==='quadro'?'on':''}">Quadro</button></span>${can(u,'criar')?'<button class="primary" id="novaEq">+ Nova pauta</button>':''}</div>
-${S.vis==='quadro'?board(l,u):grupos.map(g=>{const r=l.filter(p=>p.status===g).sort((a,b)=>g==='nova'?b.ts-a.ts:dataP(a).localeCompare(dataP(b)));return r.length?`<h3>${ST[g]} <span class="cnt g">${r.length}</span></h3>`+r.map(p=>card(p,u)).join(''):''}).join('')||'<div class="empty">Nenhuma pauta encontrada.</div>'}`;
+<div class="bar"><span class="seg" role="group" aria-label="Quais pautas"><button data-pv="minhas" class="${pv==='minhas'&&!S.eq?'on':''}">Minhas</button>${verTodas?`<button data-pv="todas" class="${pv==='todas'&&!S.eq?'on':''}">Todas</button>`:''}<button data-pv="feitos" class="${pv==='feitos'?'on':''}">Feitos</button></span><input id="q" type="search" placeholder="Buscar pauta, solicitante ou responsável" value="${esc(S.q)}">${U[u].papel==='admin'?'<button data-xlsx="1">Baixar Excel</button>':''}<span class="seg" role="group" aria-label="Layout"><button data-vis="lista" class="${S.vis!=='quadro'?'on':''}">Lista</button><button data-vis="quadro" class="${S.vis==='quadro'?'on':''}">Quadro</button></span>${can(u,'criar')?'<button class="primary" id="novaEq">+ Nova pauta</button>':''}</div>
+${S.vis==='quadro'?board(l,u):grupos.map(g=>{const r=l.filter(p=>p.status===g).sort((a,b)=>g==='nova'?b.ts-a.ts:['final','cancel'].includes(g)?dataP(b).localeCompare(dataP(a)):dataP(a).localeCompare(dataP(b)));return r.length?`<h3>${ST[g]} <span class="cnt g">${r.length}</span></h3>`+r.map(p=>card(p,u)).join(''):''}).join('')||'<div class="empty">Nenhuma pauta encontrada.</div>'}`;
 }
 const cnt=s=>PV().filter(p=>p.setor===s&&!['final','cancel'].includes(p.status)).length;
 const nvs=s=>unread(S.me).some(x=>S.P.find(p=>p.id===x.pid)?.setor===s);
@@ -361,11 +386,11 @@ ${SETORES.map(s=>`<li><a data-set="${esc(s)}" class="${S.setor===s&&!S.corr&&!S.
 ${s==='Corretores'&&S.setor==='Corretores'?`<li class="subs">${corrs.map(c=>`<a data-corr="${c}" class="${S.corr===c?'on':''}">${esc(U[c].nome)} <span class="cnt g">${PV().filter(p=>p.de===c&&!['final','cancel'].includes(p.status)).length}</span></a>`).join('')}</li>`:''}`).join('')}
 </ul></aside>`;
 const sideR=`<aside><h3>Equipe</h3><ul>${eqp.map(k=>`<li><a data-eq="${k}" class="${S.eq===k?'on':''}"><span style="display:flex;gap:8px;align-items:center"><i class="sdot" style="background:#81C07B"></i>${esc(U[k].nome)}</span> <span class="cnt g">${PV().filter(p=>(p.resp===k||(p.junto||[]).includes(k))&&!['final','cancel'].includes(p.status)).length}</span></a></li>`).join('')}</ul></aside>`;
-if(S.tab==='pautas')return h+`<div style="margin-top:16px">${body}</div>`;
+if(S.tab==='pautas')return h+`<div class="layout l2" style="margin-top:16px"><div>${body}</div>${sideR}</div>`;
 return h+`<div class="layout l3">${side}<div>${body}</div>${sideR}</div>`;
 }
 function board(l,u){
-const cols=[['nova','Aguardando análise',['nova','sugerida']],['pauta','Confirmada',['pauta']],['producao','Em produção',['producao']],['final','Finalizada',['final']]];
+const cols=[['nova','Aguardando análise',['nova','sugerida']],['pauta','Confirmada',['pauta']],['producao','Em produção',['producao']],...(S.pv==='feitos'?[['final','Finalizada',['final','cancel']]]:[])];
 return `<div class="board">${cols.map(c=>{const r=l.filter(p=>c[2].includes(p.status)).sort((a,b)=>c[0]==='nova'?b.ts-a.ts:dataP(a).localeCompare(dataP(b)));return `<div class="bcol c-${c[0]}"><h3>${c[1]} <span class="cnt g">${r.length}</span></h3>${r.map(p=>card(p,u)).join('')||'<p class="small" style="padding:4px">Nada aqui.</p>'}</div>`}).join('')}</div><p class="small">Quadro: cada coluna é uma etapa. Use o cronômetro direto no cartão.</p>`;
 }
 function monthGrid(ym,cell,cls){
@@ -402,21 +427,25 @@ const m=S.pmes,per=S.pper==='ano'?'ano':'mes',pre=per==='ano'?m.slice(0,4):m,who
 const pf=p=>!who||p.resp===who||(p.junto||[]).includes(who);
 const base=PV().filter(pf);
 const ped=base.filter(p=>(p.criado||'').startsWith(pre)),ent=base.filter(p=>p.status==='final'&&(p.fim||'').startsWith(pre));
-const eq=Object.keys(U).filter(isTeam);
+const eq=Object.keys(U).filter(k=>isTeam(k)||U[k].papel==='arquivo');
 const tempo=base.filter(p=>(p.criado||'').startsWith(pre)||(p.fim||'').startsWith(pre));
 const tot=tempo.reduce((a,p)=>a+secs(p),0);
 const met=[['Pedidos '+(per==='ano'?'no ano':'no mês'),ped.length],['Entregues',ent.length],['Canceladas',ped.filter(p=>p.status==='cancel').length],['Tempo de produção',hm(tot)]];
+const anos=[...new Set(PV().flatMap(p=>[(p.criado||'').slice(0,4),(p.fim||'').slice(0,4)]).filter(a=>/^20\d\d$/.test(a)))].sort();
+const porAno=anos.map(a=>[a,base.filter(p=>p.status==='final'&&(p.fim||'').startsWith(a)).length]);
+const pedAno=anos.map(a=>[a,base.filter(p=>(p.criado||'').startsWith(a)).length]);
 const MS=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 const porMes=MS.map((n,k)=>[n,base.filter(p=>p.status==='final'&&(p.fim||'').startsWith(pre+'-'+String(k+1).padStart(2,'0'))).length]);
 const fechadas=ent.sort((a,b)=>(b.fim||'').localeCompare(a.fim||''));
 return `<h1>Panorama${who?': '+esc(nome(who)):''}</h1>
-<div class="bar" style="margin:8px 0"><span class="seg" role="group" aria-label="Período"><button data-pper="mes" class="${per==='mes'?'on':''}">Mensal</button><button data-pper="ano" class="${per==='ano'?'on':''}">Anual</button></span></div>
+<div class="bar" style="margin:8px 0"><button data-xlsx="1">Baixar Excel (tudo)</button><span class="seg" role="group" aria-label="Período"><button data-pper="mes" class="${per==='mes'?'on':''}">Mensal</button><button data-pper="ano" class="${per==='ano'?'on':''}">Anual</button></span></div>
 <div class="tags" style="margin:6px 0 12px"><a class="tag ${!who?'st-pauta':''}" data-pwho="" style="cursor:pointer">Todos</a>${eq.map(k=>`<a class="tag ${who===k?'st-pauta':''}" data-pwho="${k}" style="cursor:pointer">${esc(U[k].nome)}</a>`).join('')}</div>
 <div class="calbar" style="max-width:420px;margin:10px 0 16px"><button class="sm" data-pmes="${per==='ano'?-12:-1}">‹ ${per==='ano'?'Ano anterior':'Mês anterior'}</button><b>${per==='ano'?pre:mesNome(m)}</b><button class="sm" data-pmes="${per==='ano'?12:1}">${per==='ano'?'Próximo ano':'Próximo'} ›</button></div>
 <div class="metrics">${met.map(x=>`<div class="metric"><strong>${x[1]}</strong><span>${x[0]}</span></div>`).join('')}</div>
 <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))">
 ${who?'':`<div class="box"><h2>Entregas por responsável</h2>${bars(eq.map(u=>[U[u].nome,ent.filter(p=>p.resp===u).length]).filter(r=>r[1]))}</div>
 <div class="box"><h2>Tempo por responsável</h2>${bars(eq.map(u=>{const t=tempo.filter(p=>p.resp===u).reduce((a,p)=>a+secs(p),0);return [U[u].nome,t,hm(t)]}).filter(r=>r[1]),'c3')}</div>`}
+${per==='ano'?`<div class="box"><h2>Pedidos por ano</h2>${bars(pedAno.filter(r=>r[1]),'c3')}</div><div class="box"><h2>Entregas por ano</h2>${bars(porAno.filter(r=>r[1]),'c2')}</div>`:''}
 ${per==='ano'?`<div class="box"><h2>Entregas por mês</h2>${bars(porMes.filter(r=>r[1]),'c2')}</div>`:''}
 <div class="box"><h2>Pedidos por setor</h2>${bars(SETORES.map(st=>[st,ped.filter(p=>p.setor===st).length]).filter(r=>r[1]),'c2')}</div>
 <div class="box"><h2>Pedidos por frente</h2>${bars(FRENTES.map(f=>[f,ped.filter(p=>p.frente===f).length]).filter(r=>r[1]),'c3')}</div>
@@ -465,7 +494,8 @@ ${setorUser?`<label>Seu nome<input name="quem" id="fQuem2" required placeholder=
 <label class="half">Tipo<select name="tipo" id="fTipo">${TIPOS.map(t=>`<option ${data&&t==='Gravação de vídeo'?'selected':''}>${t}</option>`).join('')}</select></label>
 <label class="half">Data desejada<input type="date" name="data" id="fData" required min="${D(1)}" value="${data||''}"></label>
 ${!setorUser?`<label>Frente<select name="frente" id="fFrente">${FRENTES.map(f=>`<option>${f}</option>`).join('')}</select></label>`:''}
-${!setorUser?`<label>Código do imóvel <span class="small">(se tiver)</span><input name="cod" id="fCod" placeholder="Ex.: AP-802"></label>`:''}
+${!setorUser&&!equipe?`<label>Código do imóvel <span class="small">(se tiver)</span><input name="cod" id="fCod" placeholder="Ex.: AP-802"></label>`:''}
+${equipe?`<label>Título da pauta<input name="titulo" id="fTit" required maxlength="120" placeholder="Ex.: Reels do lançamento Vista Verde"></label>`:''}
 <label>Briefing<textarea name="briefing" id="fBrief" required placeholder="Conte o que precisa: objetivo, público, onde vai ser usado, referências e links"></textarea></label>
 <label>Arquivos de exemplo <span class="small">(opcional: modelo, logo, foto, PDF)</span><input type="file" name="arqs" id="fArqs" multiple style="padding:8px"></label>
 <div style="width:100%"><div class="paste" id="fPaste" tabindex="0">Ou clique aqui e cole um print com Ctrl+V (ou segure o dedo e cole, no celular)</div><div class="thumbs" id="fThumbs" style="margin-top:8px"></div></div>
@@ -493,13 +523,14 @@ if(!tm&&dono&&['nova','pauta','producao'].includes(p.status))a+=`<p class="small
 if(p.status==='final')a+=`<div class="ready" style="margin:0"><div class="t"><b>Material pronto</b><div class="small">A equipe finalizou e deixou o link para baixar.</div></div><a href="${esc(p.link)}" target="_blank" rel="noopener">Baixar material</a></div>`;
 if((adm||dono)&&['final','cancel'].includes(p.status))a+=`<div class="row"><input type="date" id="aRef" min="${D(0)}" aria-label="Nova data" value="${D(1)}"><button class="primary" data-a="reabrir">Voltar para a pauta (refazer)</button></div><p class="small" style="margin:0">Reabre esta demanda com a nova data. O histórico fica guardado.</p>`;
 if((can(u,'cancelar')||dono)&&!['final','cancel'].includes(p.status))a+=`<div class="row"><input id="aCanc" placeholder="Motivo do cancelamento"><button class="danger" data-a="cancelar">Cancelar pauta</button></div>`;
-$('dlgBody').innerHTML=`<div class="tags"><span class="tag">${esc(p.setor)}</span><span class="tag st-${p.status}">${ST[p.status]}</span><span class="tag">${esc(p.tipo)}</span></div>
+$('dlgBody').innerHTML=`<div class="pgrid"><div class="pmain"><div class="tags"><span class="tag">${esc(p.setor)}</span><span class="tag st-${p.status}">${ST[p.status]}</span><span class="tag">${esc(p.tipo)}</span></div>
 <h2 style="margin:10px 0 0;font-size:22px">${esc(p.titulo)}</h2>
 <dl><dt>Pedido por</dt><dd>${esc(quemTxt(p))}</dd><dt>Data pedida</dt><dd>${brl(p.pedida)}</dd>${p.conf?`<dt>Confirmada</dt><dd>${brl(p.conf)}</dd>`:''}${p.resp?`<dt>Responsável</dt><dd>${esc(nome(p.resp))}</dd>`:''}${tm&&(p.junto||[]).length?`<dt>Junto</dt><dd>${p.junto.map(nome).map(esc).join(', ')}</dd>`:''}${tm&&p.seg+(p.ini?1:0)?`<dt>Tempo</dt><dd data-clk="${p.id}">${clock(p)}</dd>`:''}${p.cod?`<dt>Cód. imóvel</dt><dd>${esc(p.cod)}</dd>`:''}<dt>Frente</dt><dd>${esc(p.frente)}</dd><dt>Briefing</dt><dd>${esc(p.briefing)||'<span class="small">Sem briefing</span>'}</dd>${(p.arqs||[]).length?`<dt>Arquivos</dt><dd>${p.arqs.filter(a=>!a.img).map(a=>`<a class="tag" style="margin:0 4px 4px 0;text-decoration:none" href="${a.url||'#'}" target="_blank" rel="noopener">${esc(a.n)} · ${a.kb} KB</a>`).join('')}${p.arqs.filter(a=>a.img).map(a=>`<a href="${a.url||'#'}" target="_blank" rel="noopener"><img src="${a.url||''}" alt="${esc(a.n)}" style="max-width:100%;max-height:200px;border-radius:8px;border:1px solid var(--line);display:block;margin-top:6px"></a>`).join('')}</dd>`:''}</dl>
 ${a?`<div class="actbox">${a}</div>`:''}
 <h3>Histórico</h3><div class="tl">${p.hist.map(h=>`<div>${esc(h[2])}<br><small>${br(h[0])} · ${esc(h[1])}</small></div>`).join('')}</div>
-<div class="acts"><button data-close>Fechar</button></div>`;
-$('dlgBody').dataset.cur=id;
+<div class="acts"><button data-close>Fechar</button></div></div>
+<div class="chatbox"><h3>Conversa da pauta</h3><div class="msgs" id="msgs"><p class="small">Carregando…</p></div><form id="fChat">${tm?`<select name="para"><option value="eq">Só para a equipe</option><option value="all">Equipe e ${esc(quemTxt(p))}</option></select>`:''}<input name="txt" required maxlength="1000" autocomplete="off" placeholder="${tm?'Escreva para a equipe…':'Escreva para a equipe de marketing…'}"><button class="primary">Enviar</button></form></div></div>`;
+$('dlgBody').dataset.cur=id;chatLoad(id);
 if(!$('dlg').open)$('dlg').showModal();
 render();
 }
@@ -517,7 +548,7 @@ w.textContent=i.blk?'Este dia está bloqueado para gravação. Escolha outro dia
 /* ---------- notificações ---------- */
 function drawPanel(){
 const u=S.me,l=mine(u).slice(0,15);
-$('panel').innerHTML=`<h3>Notificações</h3>${l.length?l.map(x=>`<div class="nt ${x.lidos.includes(u)?'read':''}" data-p="${x.pid}" role="button" tabindex="0"><i></i><span>${esc(x.txt)}<small>${x.dia===HOJE?'Hoje':br(x.dia)} · ${x.lidos.includes(u)?'aberta':'abra para tirar o vermelho'}</small></span></div>`).join(''):'<p class="small" style="padding:8px">Nenhuma notificação.</p>'}`;
+$('panel').innerHTML=`<h3>Notificações</h3>${l.length?l.map(x=>`<div class="nt ${x.lidos.includes(u)?'read':''} ${/^(Pauta finalizada|Material pronto)/.test(x.txt)?'fin':''}" data-p="${x.pid}" role="button" tabindex="0"><i></i><span>${esc(x.txt)}<small>${x.dia===HOJE?'Hoje':br(x.dia)} · ${x.lidos.includes(u)?'aberta':'abra para tirar o vermelho'}</small></span></div>`).join(''):'<p class="small" style="padding:8px">Nenhuma notificação.</p>'}`;
 }
 /* ---------- eventos da agenda ---------- */
 function formEvento(e,data){
@@ -545,9 +576,10 @@ if(d.pwho!==undefined){S.pwho=d.pwho;render();return}
 if(d.close!==undefined){$('dlg').close();return}
 if(d.vis){S.vis=d.vis;render();return}
 if(d.rmimg!==undefined){PEND.splice(+d.rmimg,1);drawPend();return}
-if(d.tab){S.tab=d.tab;if(d.tab==='pautas'){S.setor='';S.corr='';S.eq=''}render();if(d.tab==='usuarios')loadAdmin(true);return}
+if(d.tab){S.tab=d.tab;S.eq='';if(d.tab==='pautas'){S.setor='';S.corr='';S.pv='minhas'}render();if(d.tab==='usuarios')loadAdmin(true);return}
 if(d.set!==undefined){S.setor=d.set;S.corr='';S.eq='';S.tab='entrada';render();return}
-if(d.eq){S.eq=d.eq;S.setor='';S.corr='';S.tab='entrada';render();return}
+if(d.eq){S.eq=d.eq;S.setor='';S.corr='';if(S.tab!=='pautas')S.tab='entrada';else if(S.pv==='minhas')S.pv='todas';render();return}
+if(d.pv){S.pv=d.pv;S.eq='';render();return}
 if(d.corr){S.corr=d.corr;render();return}
 if(d.a){acao(d.a);return}
 if(d.toast){toast(d.toast);return}
@@ -590,10 +622,19 @@ const rpc=async(fn,args)=>{const {data,error}=await sb.rpc(fn,args||{});if(error
 const ld=s=>s?iso(new Date(s)):'';
 const senhaAleatoria=()=>{const a='abcdefghjkmnpqrstuvwxyz23456789',b=new Uint32Array(10);crypto.getRandomValues(b);return [...b].map(x=>a[x%a.length]).join('')};
 const isAdm=()=>U[S.me]?.papel==='admin';
+async function todasPautas(){
+let out=[],i=0;
+for(;;){
+const r=await sb.from('pt_pautas').select('*,pt_junto(user_id),pt_hist(id,quando,quem,txt),pt_arquivos(id,nome,path,tamanho,imagem)').order('ts',{ascending:false}).order('id').range(i,i+399);
+if(r.error)return r;
+out=out.concat(r.data);if(r.data.length<400||out.length>=8000)break;i+=400;
+}
+return {data:out,error:null};
+}
 async function load(){
 const adm=isAdm();
 const q=[
-sb.from('pt_pautas').select('*,pt_junto(user_id),pt_hist(id,quando,quem,txt),pt_arquivos(id,nome,path,tamanho,imagem)').order('ts',{ascending:false}).limit(1000),
+todasPautas(),
 sb.from('pt_notif').select('*').order('id',{ascending:false}).limit(60),
 rpc('pt_nomes'),
 rpc('pt_dias_ocupados',{p_ini:D(-1),p_fim:D(95)}),
@@ -640,7 +681,7 @@ if(k==='produzir'){fn='pt_timer';a={p_id:id};ok='Em produção.'}
 if(k==='finalizar'){fn='pt_finalizar';a={p_id:id,p_link:v('aLink')};ok='Finalizada. O link foi para quem pediu.'}
 if(k==='reabrir'){fn='pt_reabrir';a={p_id:id,p_data:v('aRef')};ok='Voltou para a pauta. A equipe foi avisada.'}
 if(k==='cancelar'){fn='pt_cancelar';a={p_id:id,p_motivo:v('aCanc')};ok='Pauta cancelada. O outro lado foi avisado.'}
-try{await rpc(fn,a);toast(ok);await load();abrir0(id)}catch(e){toast(e.message)}
+try{await rpc(fn,a);toast(ok);if(k==='finalizar')confete();await load();abrir0(id)}catch(e){toast(e.message)}
 }
 async function timer(id){try{await rpc('pt_timer',{p_id:id});await load();render()}catch(e){toast(e.message)}}
 async function enviar(f){
@@ -649,7 +690,7 @@ const d=g('data');
 if(!tm&&isGrav({tipo:g('tipo')})){const i=diaInfo(d);if(i.blk||i.full)return toast('Esse dia não está livre para gravação.')}
 btn.disabled=true;btn.textContent='Enviando…';
 try{
-const id=await rpc('pt_criar_pauta',{p_tipo:g('tipo'),p_data:d,p_frente:g('frente')||'Geral',p_cod:g('cod')||null,p_briefing:g('briefing'),p_setor:tm?g('setor'):null,p_resp:tm?(g('resp')||null):null,p_quem:g('quem')||null});
+const id=await rpc('pt_criar_pauta',{p_tipo:g('tipo'),p_data:d,p_frente:g('frente')||'Geral',p_cod:g('cod')||null,p_briefing:g('briefing'),p_setor:tm?g('setor'):null,p_resp:tm?(g('resp')||null):null,p_titulo:tm?g('titulo'):null,p_quem:g('quem')||null});
 const files=[...(f.elements.arqs?.files||[]),...PEND.map(x=>x.file)];let falhou=0,n=0;
 for(const fl of files){
 if(fl.size>20*1024*1024){falhou++;continue}
@@ -705,8 +746,8 @@ if(a.tabela==='pt_arquivos')return 'Anexou "'+(d.nome||o.nome)+'" na pauta #'+(d
 if(a.tabela==='pt_agenda')return (a.acao==='INSERT'?'Criou':a.acao==='DELETE'?'Removeu':'Alterou')+' na agenda: '+(d.titulo||o.titulo)+' ('+br(d.data||o.data)+')';
 return a.acao+' '+a.tabela}
 function usuarios(){
-const g={admin:'Administrador',equipe:'Equipe',corretor:'Corretor',setor:'Setor'};
-const ac={admin:'Tudo',equipe:'O que estiver liberado acima',corretor:'Só as próprias pautas, mini agenda e materiais',setor:'Só pedir demandas e acompanhar as do setor'};
+const g={admin:'Administrador',equipe:'Equipe',corretor:'Corretor',setor:'Setor',arquivo:'Registro antigo'};
+const ac={admin:'Tudo',equipe:'O que estiver liberado acima',corretor:'Só as próprias pautas, mini agenda e materiais',setor:'Só pedir demandas e acompanhar as do setor',arquivo:'Só histórico, sem acesso ao sistema'};
 const us=S.users||[],eq=us.filter(x=>x.papel==='equipe'),ads=us.filter(x=>x.papel==='admin');
 const aud=S.aud;
 return `<h1>Usuários e acessos</h1><p class="lead">O administrador pode tudo. Para cada pessoa da equipe, marque o que ela pode fazer. Login só com usuário e senha, sem e-mail.</p>
@@ -808,13 +849,14 @@ await sb.auth.signOut();S.P=[];S.N=[];S.E=[];S.users=[];S.aud=null;showLogin();
 }
 async function poll(){
 if(!S.me||document.hidden||$('app').hidden)return;
+if($('dlg').open&&$('msgs')&&document.activeElement?.name!=='txt')chatLoad(+$('dlgBody').dataset.cur);
 const ae=document.activeElement;
 if(ae&&ae.closest('main')&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))return;
 const f=$('fPed');if(f&&!$('dlg').open&&(f.elements.briefing.value||PEND.length||f.elements.arqs?.files?.length))return;
 try{const novo=await load();if(novo)toast('Você tem uma nova notificação.');render()}catch(e){}
 }
 setInterval(()=>document.querySelectorAll('[data-clk]').forEach(e=>{const p=S.P.find(x=>x.id===+e.dataset.clk);if(p&&p.ini)e.textContent=clock(p)}),1000);
-setInterval(poll,25000);
+setInterval(poll,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
 (async()=>{
 const {data}=await sb.auth.getSession();
@@ -829,10 +871,69 @@ $('dlgBody').dataset.fin=id;$('dlg').showModal();
 }
 async function finaliza(f){
 const id=+$('dlgBody').dataset.fin,l=f.elements.link.value.trim();
-try{await rpc('pt_finalizar',{p_id:id,p_link:l||null});$('dlg').close();toast('Finalizada.');await load();render()}catch(e){toast(e.message)}
+try{await rpc('pt_finalizar',{p_id:id,p_link:l||null});$('dlg').close();toast('Finalizada.');confete();await load();render()}catch(e){toast(e.message)}
 }
 document.addEventListener('change',async e=>{const t=e.target;if(!t.dataset||!t.dataset.alvo)return;const [pu,pa,tp]=t.dataset.alvo.split('|');
 try{await rpc('pt_set_alvo',{p_user:pu,p_alvo:pa,p_tipo:tp,p_on:t.checked});toast((t.checked?'Liberado: ':'Retirado: ')+(tp==='dar'?'dar pauta para ':'ver pautas de ')+U[pa].nome+' ('+U[pu].nome+').');await load();render()}catch(x){toast(x.message);t.checked=!t.checked}});
+async function chatLoad(id){
+const box=$('msgs');if(!box)return;
+const {data,error}=await sb.from('pt_chat').select('*').eq('pauta_id',id).order('id');
+if(error||!$('msgs')||+$('dlgBody').dataset.cur!==id)return;
+const bx=$('msgs'),n=bx.children.length;
+bx.innerHTML=(data||[]).length?data.map(m=>`<div class="msg ${m.user_id===S.me?'me':''} ${m.aberto?'':'priv'}"><b>${esc(m.quem)}</b>${!m.aberto&&isTeam(S.me)?' <small>só equipe</small>':''}<div>${esc(m.txt)}</div><small>${fmtDH(m.criado_em)}</small></div>`).join(''):'<p class="small">Nenhuma mensagem ainda.</p>';
+if(bx.children.length!==n)bx.scrollTop=bx.scrollHeight;
+}
+document.addEventListener('submit',async e=>{
+if(e.target.id!=='fChat')return;e.preventDefault();
+const f=e.target,id=+$('dlgBody').dataset.cur,txt=f.elements.txt.value.trim();if(!txt)return;
+const aberto=f.elements.para?f.elements.para.value==='all':true;
+try{await rpc('pt_chat_enviar',{p_id:id,p_txt:txt,p_aberto:aberto});f.elements.txt.value='';await chatLoad(id)}catch(x){toast(x.message)}
+});
+function confete(){
+const c=document.createElement('canvas');c.id='confete';c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);
+const m=document.createElement('div');m.id='confMsg';m.textContent='Não fez mais que sua obrigação 🎉';document.body.appendChild(m);
+const x=c.getContext('2d'),cores=['#81C07B','#C2A97B','#049DBF','#F7E27A','#C19579','#2F422C','#00D6AD'];
+const P=Array.from({length:160},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.6,w:6+Math.random()*7,h:8+Math.random()*10,v:2+Math.random()*4,s:(Math.random()-.5)*3,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cores[Math.floor(Math.random()*cores.length)]}));
+const t0=performance.now();
+(function q(t){const d=t-t0;x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.v;p.x+=p.s;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});
+if(d<4200)requestAnimationFrame(q);else{c.remove();m.remove()}})(t0);
+setTimeout(()=>m.remove(),3200);
+}
+/* ===== chat geral da equipe ===== */
+let CG={msgs:[],vis:0};
+function cgBtn(){
+let b=$('cgb');
+if(!S.me||!isTeam(S.me)||$('app').hidden){if(b)b.remove();const p=$('cgp');if(p)p.remove();return}
+if(!b){b=document.createElement('button');b.id='cgb';b.className='cgb';b.onclick=cgAbre;document.body.appendChild(b);
+const p=document.createElement('div');p.id='cgp';p.className='cgp';p.hidden=true;
+p.innerHTML='<h3>Chat geral da equipe <button class="sm" id="cgx" type="button">Fechar</button></h3><div class="msgs" id="cgm"></div><form id="fCG"><input name="txt" required maxlength="1000" autocomplete="off" placeholder="Escreva para toda a equipe…"><button class="primary">Enviar</button></form>';
+document.body.appendChild(p);$('cgx').onclick=()=>{p.hidden=true};
+p.querySelector('form').onsubmit=async e=>{e.preventDefault();const f=e.target,t=f.elements.txt.value.trim();if(!t)return;try{await rpc('pt_chat_geral_enviar',{p_txt:t});f.elements.txt.value='';await cgLoad()}catch(x){toast(x.message)}};
+}
+const novas=CG.msgs.filter(m=>m.id>CG.vis&&m.user_id!==S.me).length;
+b.innerHTML='💬 Chat da equipe'+(novas?'<span class="cnt">'+novas+'</span>':'');
+}
+async function cgLoad(){
+if(!S.me||!isTeam(S.me))return;
+const r=await sb.from('pt_chat_geral').select('*').order('id',{ascending:false}).limit(150);
+if(r.error)return;
+if(CG.uid!==S.me){CG.uid=S.me;CG.vis=+localStorage.getItem('cg-visto-'+S.me)||0}
+CG.msgs=r.data.slice().reverse();
+const p=$('cgp');
+if(p&&!p.hidden){const bx=$('cgm'),n=bx.children.length;
+bx.innerHTML=CG.msgs.length?CG.msgs.map(m=>`<div class="msg ${m.user_id===S.me?'me':''}"><b>${esc(m.quem)}</b><div>${esc(m.txt)}</div><small>${fmtDH(m.criado_em)}</small></div>`).join(''):'<p class="small">Ninguém escreveu ainda. Comece a conversa.</p>';
+if(bx.children.length!==n)bx.scrollTop=bx.scrollHeight;
+CG.vis=CG.msgs.length?CG.msgs[CG.msgs.length-1].id:0;localStorage.setItem('cg-visto-'+S.me,CG.vis)}
+cgBtn();
+}
+function cgAbre(){const p=$('cgp');p.hidden=!p.hidden;if(!p.hidden){cgLoad().then(()=>{const bx=$('cgm');bx.scrollTop=bx.scrollHeight;$('fCG').elements.txt.focus()})}}
+let cgT=0;
+setInterval(()=>{
+if(!S.me||!isTeam(S.me)||$('app').hidden){cgBtn();return}
+if(document.hidden)return;cgT++;
+const abre=$('cgp')&&!$('cgp').hidden;
+if(!$('cgb')||abre||cgT%7===0)cgLoad();
+},3000);
 }
 </script>
 </body></html>
